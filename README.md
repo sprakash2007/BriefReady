@@ -1,4 +1,4 @@
-# BriefReady 3.0 for Streamlit
+# BriefReady for Streamlit
 
 WEBNEX · Sai Prakash Behera
 
