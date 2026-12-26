@@ -1,25 +1,74 @@
-# BriefReady for Streamlit
+# BriefReady
 
-WEBNEX · Sai Prakash Behera
+**WEBNEX · CodeUnited India 2026 · Round 3 review branch**  
+Sai Prakash Behera · IIIT Bhubaneswar · Solo participant
 
-The complete BriefReady interface, artwork and rules are embedded in streamlit_app.py. No API key or database is required. The client request stays in the browser. Save a copy before refreshing or closing the page.
+A freelancer can turn a client's message into a scope, check the source of each finding, ask questions and decide which changes to quote. The original [Streamlit site](https://briefready-webnex.streamlit.app/) is the Round 2 reference. Run this branch locally to review Round 3. There is no account, API key, model download or database.
 
-## Streamlit Community Cloud
+## Run from a clean clone
 
-Put streamlit_app.py and requirements.txt together in the root of the BriefReady GitHub repository. At https://share.streamlit.io/ choose Create app and use the existing GitHub app option. Select the BriefReady repository, its main branch and streamlit_app.py. Choose Python 3.12 in Advanced settings, then deploy.
+Install Git and Python 3.12. In a terminal run
 
-## Run locally
+```sh
+git clone --branch round-3 --single-branch https://github.com/sprakash2007/BriefReady.git
+cd BriefReady
+python -m venv .venv
+```
 
-From the project folder with Python 3.12 installed, run the following.
+Activate with `.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on macOS or Linux. If your machine names Python 3.12 differently, use `py -3.12` or `python3.12` for the venv command. Then run
 
-    python -m pip install -r requirements.txt
-    python -m streamlit run streamlit_app.py
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py --server.address=127.0.0.1 --server.port=8501
+```
 
-## Quick check
+Open [the local app](http://127.0.0.1:8501) in a modern browser with JavaScript enabled. Leave the terminal open. Stop with Ctrl+C. If port 8501 is busy, choose a different port and set BRIEFREADY_URL for the test below.
 
-Select Run checks at the bottom of the page. All 120 built-in checks should pass. Select College fest, Generate brief, Add client reply, Try a sample reply, Review changes and Apply changes. The checklist should show three deliverables. The budget remains at ₹15,000 until you accept the change. Four questions should still be open.
+## Three commitments and how to check them
 
-## Links
+1. **Uncoached usability trial.** Materials are ready. No participant outcomes have been recorded. Arrange five independent students or freelancers. Give each only the [participant task](trial/participant.md) with a fresh browser profile. Keep the [observer key](trial/observer.md) separate. Record time, each missed exclusion and unaided correct export in a private copy of [results.csv](trial/results.csv). Keep personal information out of this public repository.
+2. **Hindi-English and video work.** Select Try a Hinglish reel and Generate brief. Only the reel should be a deliverable. The client provides footage, the cut is 45 seconds, music is excluded and captions are open. Inspect quotes. Add client reply → Try a sample reply → Review changes. Captions start selected and the new duration requires a decision. [Independent bilingual cases](trial/bilingual.md) and [review records](trial/language-results.csv) still need human review.
+3. **Approved versions.** Generate the bakery task below. Save version as Enquiry. Add the reply below, accept the reservation and leave the changed budget unchecked. Save as Reservation. Refresh. Under Versions compare Enquiry to Reservation and download the Markdown change log. The enquiry becomes a reservation, capacity needs clarification and ₹15,000 stays agreed. Reply history includes the rejected proposal for reference. Reopen Enquiry to verify the original form, budget and exclusions are intact.
 
-- Original live version https://briefready-webnex.spbehera2007.chatgpt.site/
-- Browser application source and tests https://briefready-webnex.spbehera2007.chatgpt.site/source/
+> Build a one-page bakery website. Add a cake enquiry form. No online payments. No login. Budget ₹15,000.
+
+> Reserve the slot immediately. Budget ₹25,000.
+
+## Feature inventory
+
+- Start with pasted text up to 5,000 characters or five examples. Check confirmed tasks, factual details, exclusions, unclear wording, contradictions and missing decisions against source quotes.
+- Add a highlighted phrase, correct text, reclassify items, resolve conflicts, add or remove questions and record individual answers. Edit a friendly, concise or professional client message before copying it. Nothing is sent automatically.
+- Review a whole reply, inspect replacements and apply selected proposals. See previous messages, last changes and up to 20 undo checkpoints per open editing session.
+- Track deliverables and completion. Copy a brief, questions or checklist. Preview plain text and Markdown, then copy or download the brief. Clipboard denial offers manual selection.
+- Recover the request, draft, accepted replies, edits, active section and checklist on refresh. Explicitly save named copies, reopen, delete, compare any pair and download changes. Reopening replaces the draft after confirmation. Duplicate names are blocked regardless of case.
+
+## How it works
+
+Python serves the self-contained HTML, CSS, SVG and JavaScript in streamlit_app.py through Streamlit 1.69.0's iframe. Input is handled inside the browser. No app code sends the client text to Python or a third party.
+
+1. review splits clauses and records their original character offsets. Rules assign categories, detect conflicts and rank missing decisions. The editor shares the same items and gaps with the checklist and question list.
+2. Updates.propose matches incoming decisions to existing keys. Conflicts start unchecked. Updates.merge applies the selected changes and keeps the original message. A consecutive identical message is ignored. Undo uses in-memory snapshots.
+3. Session storage holds the working draft. Separate browser local storage entries hold explicit approvals. Version comparison uses changes in displayed scope, questions and checklist status. Raw reply history is separated from approved decisions. Export uses browser-generated files.
+
+**Limits.** This is phrase matching. Regional spellings, long clauses with multiple owners, indirect requests and mixed scripts can be misclassified. Check the quoted evidence and correct the scope before pricing. A saved approval is a user-labelled snapshot, not a signature. Copies are readable by anyone sharing the same browser profile and origin. Storage can be blocked, cleared or full. Use Preview to download before leaving. There is no cross-device sync. Unapplied dialog input and undo history do not survive refresh. A repeated reply with different whitespace may be treated as new.
+
+## Reproduce verification
+
+Use Run checks in the footer for the 120 built-in cases. For regression tests install Node.js 22 or newer and use a second terminal in the same directory and activated virtual environment. Leave Streamlit running.
+
+```sh
+node tests/language.js
+python -m pip install playwright==1.62.0
+python -m playwright install chromium
+python tests/journey.py
+```
+
+The browser test defaults to the local URL above. CHROMIUM may point to an installed Chromium executable. Set BRIEFREADY_SHOTS to an existing directory to capture desktop screenshots. Use a local test instance. Each width gets a clean profile.
+
+**Observed on 27 December 2026 IST.** Node 24 ran all 120 checks and 10 additional request cases plus a reply regression. Playwright ran the Streamlit iframe in Chromium 158 at 1280, 390 and 320 CSS pixels. All three journeys passed. The browser repeats the 120 checks. Do not count these as unique new cases. Coverage includes validation, a duplicate name and repeated reply, storage errors, original approval recovery, comparison of nonadjacent versions, two export formats matching preview, and the college fest regression. The fest moves from two tasks and six questions to three tasks and four questions, retaining ₹15,000. Tests caught a negated footage offer and review identified confusing presentation of rejected proposals. Both were corrected. Physical phones, other browser engines, the hosted Round 3 build and real users remain unverified.
+
+## Ownership and next steps
+
+Sai Prakash Behera is the sole WEBNEX entrant and supplied the project direction, scope and Round 2 commitments. This branch continues the Round 2 Streamlit implementation at d0815a1. OpenAI ChatGPT/Codex provided substantial assistance with code, tests, debugging, documentation, trial materials and the draft report. Automated checks are separate from human evaluation.
+
+Before release, complete both human reviews, fix observed errors, repeat these checks and verify the selected release on its final URL. After the event, prioritise the most frequent missed exclusion from the trial, expand language cases using consented anonymised examples, then test storage and downloads on physical phones and additional browsers. Measure progress with the same uncoached task and repeatable regression cases.
