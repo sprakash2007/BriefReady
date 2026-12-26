@@ -1,0 +1,11 @@
+reviewer_id,case,revision,independent_interpretation,app_output,quotes_exact,agreement,discrepancy,fix_and_retest
+R1,A,,,,,,,
+R1,B,,,,,,,
+R1,C,,,,,,,
+R1,D,,,,,,,
+R1,E,,,,,,,
+R2,A,,,,,,,
+R2,B,,,,,,,
+R2,C,,,,,,,
+R2,D,,,,,,,
+R2,E,,,,,,,
