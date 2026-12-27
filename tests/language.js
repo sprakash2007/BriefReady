@@ -8,6 +8,15 @@ const {review,Updates,runChecks}=vm.runInNewContext(scripts.slice(0,3).join('\n'
 const failures=runChecks().filter(r=>!r.ok);
 assert.equal(failures.length,0,JSON.stringify(failures));
 const cases=[
+ ['Edit a 5 minute video into a 30 second reel. I will provide all footage. Maybe include captions.',
+   ['sourceLength:fact:5 minute','runtime:fact:30 second','footage:fact:Client','reel:task','captions:unclear']],
+ ['Ek website chahiye bina login ke. Payment gateway nahi chahiye.', ['web:task','auth:out','pay:out']],
+ ['Edit a reel. Final duration 30–45 seconds.', ['runtime:fact:30–45 seconds']],
+ ['Edit a video. No music or voiceover.', ['video:task','music:out','voiceover:out']],
+ ['Edit a video. Footage provided by us.', ['footage:fact:Client']],
+ ['Mujhe 30 sec ki reel chahiye captions optional hai aur music mat lagana.', ['reel:task','runtime:fact:30','music:out','captions:unclear']],
+ ['Background music nahi chahiye.', ['music:out']],
+ ['Edit a reel. No captions or background music.', ['captions:out','music:out']],
  ['Mujhe 30 sec ki reel chahiye, footage main bhejunga, captions optional hai aur music mat lagana.',
    ['runtime:fact:30','footage:fact:Client','captions:unclear','music:out']],
  ['Video edit kar do. फुटेज हम देंगे। कैप्शन शायद चाहिए। Music नहीं चाहिए। Final cut 30 सेकंड.',
@@ -35,7 +44,9 @@ for(const [text,expected] of cases){
     if(kind!=='task')assert(!d.items.some(i=>i.key===key&&i.kind==='task'),text);
   }
 }
-const d=review(cases[0][0]), original=JSON.stringify(d);
+assert.equal(review(cases[0][0]).items.filter(i=>i.kind==='task').length,1);
+assert.equal(review('Background music nahi chahiye.').items.length,1);
+const d=review(cases[8][0]), original=JSON.stringify(d);
 const msg='Captions add kar do. Final cut 45 seconds ka rakho. Footage aap provide karna.';
 const changes=Updates.propose(d,msg);
 assert.equal(changes.filter(p=>p.conflicts&&!p.checked).length,2);
