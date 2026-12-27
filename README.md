@@ -24,6 +24,12 @@ python -m streamlit run streamlit_app.py --server.address=127.0.0.1 --server.por
 
 Open [the local app](http://127.0.0.1:8501) in a modern browser with JavaScript enabled. Leave the terminal open. Stop with Ctrl+C. If port 8501 is busy, choose a different port and set BRIEFREADY_URL for the test below.
 
+### Offline trial copy
+
+With just Python 3.12, run `python export_offline.py` from the repository folder. Open the generated `BriefReady_Round_3.html` in a desktop browser. This is the same HTML as the embedded app. The script replaces any previous export of that name. File-based storage behaviour varies by browser and path. Keep a downloaded copy of the brief. The app sends no client data to a server. The optional source link opens GitHub.
+
+For an uncoached trial, use the same revision and delivery method for everyone. Do not send participants the scoring key or instructions in this README. Record the tested revision with `git rev-parse --short HEAD`.
+
 ## Three commitments and how to check them
 
 1. **Uncoached usability trial.** Materials are ready. No participant outcomes have been recorded. Arrange five independent students or freelancers. Give each only the [participant task](trial/participant.md) with a fresh browser profile. Keep the [observer key](trial/observer.md) separate. Record time, each missed exclusion and unaided correct export in a private copy of [results.csv](trial/results.csv). Keep personal information out of this public repository.
@@ -50,7 +56,7 @@ Python serves the self-contained HTML, CSS, SVG and JavaScript in streamlit_app.
 2. Updates.propose matches incoming decisions to existing keys. Conflicts start unchecked. Updates.merge applies the selected changes and keeps the original message. A consecutive identical message is ignored. Undo uses in-memory snapshots.
 3. Session storage holds the working draft. Separate browser local storage entries hold explicit approvals. Version comparison uses changes in displayed scope, questions and checklist status. Raw reply history is separated from approved decisions. Export uses browser-generated files.
 
-**Limits.** This is phrase matching. Regional spellings, long clauses with multiple owners, indirect requests and mixed scripts can be misclassified. Check the quoted evidence and correct the scope before pricing. A saved approval is a user-labelled snapshot, not a signature. Copies are readable by anyone sharing the same browser profile and origin. Storage can be blocked, cleared or full. Use Preview to download before leaving. There is no cross-device sync. Unapplied dialog input and undo history do not survive refresh. A repeated reply with different whitespace may be treated as new.
+**Limits.** This is phrase matching. Regional spellings, long clauses with multiple owners, indirect requests and mixed scripts can be misclassified. Check the quoted evidence and correct the scope before pricing. A saved approval is a user-labelled snapshot, not a signature. Copies are readable by anyone sharing the same browser profile and origin. Storage can be blocked, cleared or full. Use Preview & export to download before leaving. There is no cross-device sync. Unapplied dialog input and undo history do not survive refresh. A repeated reply with different whitespace may be treated as new.
 
 ## Reproduce verification
 
@@ -63,9 +69,13 @@ python -m playwright install chromium
 python tests/journey.py
 ```
 
-The browser test defaults to the local URL above. CHROMIUM may point to an installed Chromium executable. Set BRIEFREADY_SHOTS to an existing directory to capture desktop screenshots. Use a local test instance. Each width gets a clean profile.
+The browser test defaults to the local URL above. CHROMIUM may point to an installed Chromium executable. Set BRIEFREADY_SHOTS to an existing directory to capture desktop screenshots. Use a local test instance. Each width gets a clean profile. For the offline run, set BRIEFREADY_STATIC to 1, BRIEFREADY_URL to the file URI printed by the command below and WIDTHS to 1280,390,320 before running the same Python test. Remove BRIEFREADY_STATIC when returning to Streamlit.
 
-**Observed on 27 December 2026 IST.** Node 24 ran all 120 checks and 10 additional request cases plus a reply regression. Playwright ran the Streamlit iframe in Chromium 158 at 1280, 390 and 320 CSS pixels. All three journeys passed. The browser repeats the 120 checks. Do not count these as unique new cases. Coverage includes validation, a duplicate name and repeated reply, storage errors, original approval recovery, comparison of nonadjacent versions, two export formats matching preview, and the college fest regression. The fest moves from two tasks and six questions to three tasks and four questions, retaining ₹15,000. Tests caught a negated footage offer and review identified confusing presentation of rejected proposals. Both were corrected. Physical phones, other browser engines, the hosted Round 3 build and real users remain unverified.
+```sh
+python -c "from pathlib import Path; print(Path('BriefReady_Round_3.html').resolve().as_uri())"
+```
+
+**Observed on 27 December 2026 IST.** Node 24 ran all 120 checks and 18 additional request cases plus a reply regression. Playwright ran the Streamlit iframe in Chromium 158 at 1280, 1024, 768, 430, 390 and 320 CSS pixels. All six journeys passed. The offline HTML passed the same journey at 1280, 390 and 320 pixels. The browser repeats the 120 checks. Do not count these as unique new cases. Coverage includes validation, a duplicate name and repeated reply, storage errors, original approval recovery, comparison of nonadjacent versions, two export formats matching preview, and the college fest regression. The fest moves from two tasks and six questions to three tasks and four questions, retaining ₹15,000. Tests caught a negated footage offer and review identified confusing presentation of rejected proposals. Both were corrected. A second review found “bina login” incorrectly excluding a site, input footage length being used as output duration and a shared exclusion dropping one audio element. These cases are covered by the expanded tests. Repeated replies show a clear notice, oversize drafts prompt the user to shorten them and the download action is labelled Preview & export. Physical phones, other browser engines, the hosted Round 3 build and real users remain unverified.
 
 ## Ownership and next steps
 
