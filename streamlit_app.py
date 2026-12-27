@@ -214,6 +214,15 @@ dialog .preview{height:42vh}
 #content .saved{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .saved button{margin:7px 10px 0 0}.diff p{overflow-wrap:anywhere}
 @media(max-width:650px){.shelf span{width:100%}.shelf{justify-content:flex-start}.shelf button{flex:1}}
+#content,.saved,.diff,.meta,blockquote{overflow-wrap:anywhere}
+#requestForm,.paper,aside,.editor{min-width:0}
+@media(max-width:700px){
+ .top .actions{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px}
+ .top .actions button{font-size:.83rem;padding:9px}
+ .top .actions button svg{display:none}
+ .examples>.row{flex-wrap:wrap;gap:3px}
+ .shelf button{min-height:42px}
+}
 </style>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjIiIHk9IjciIHdpZHRoPSIyNyIgaGVpZ2h0PSIzMiIgcng9IjUiIHRyYW5zZm9ybT0icm90YXRlKC05IDE1IDIzKSIgZmlsbD0iIzk4YmFmZiIvPgo8cGF0aCBkPSJNMTIgMkgyN0wzNyAxMlYzNFEzNyAzOCAzMyAzOEgxMlE4IDM4IDggMzRWNlE4IDIgMTIgMiIgZmlsbD0iIzIxNGNlOCIvPgo8cGF0aCBkPSJNMjYgMlYxMFEyNiAxMyAyOSAxM0gzNyIgZmlsbD0iI2I2ZDRmZiIvPgo8cGF0aCBkPSJNMTUgMjJMMjAgMjdMMzAgMTciIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==">
 
@@ -251,7 +260,7 @@ dialog .preview{height:42vh}
 </section>
 <section id="workspace" hidden>
 <div class="row top"><h1 tabindex="-1" id="resultTitle">Draft brief</h1>
-<div class="actions"><button id="undo" disabled title="Undo the last change"><i data-icon="undo"></i>Undo</button><button id="preview"><i data-icon="eye"></i>Preview</button><button class="primary" id="copy"><i data-icon="copy"></i>Copy brief</button></div></div>
+<div class="actions"><button id="undo" disabled title="Undo the last change"><i data-icon="undo"></i>Undo</button><button id="preview"><i data-icon="eye"></i>Preview &amp; export</button><button class="primary" id="copy"><i data-icon="copy"></i>Copy brief</button></div></div>
 <div class="columns">
 <aside>
 <div class="paper source"><div class="row"><h2>Original request</h2><button id="revise" class="link">Edit request</button></div>
@@ -343,7 +352,7 @@ function review(source) {
     if(!seen.has(key)){gaps.push({key,text,q,rank});seen.add(key)}
   }
   // Split at sentence edges and polarity changes, retaining the original indices.
-  const cut=/\s+and\s+(?=(?:optional |no |maybe |add )?(?:captions?|subtitles?|background music)\b(?:.{0,16}\boptional\b|.{0,16}\bnahi\b))|\s+(?:aur|lekin|magar)\s+|,\s*(?=(?:final |raw |mujhe |ek |shayad |abhi |aap |hum |main |sirf |music |subtitles? |captions? |footage ))|\s+with\s+(?=(?:optional |no )?(?:captions?|subtitles?|background music)\b)|(?:[।]+|,\s*|\s+(?:lekin|magar|but)\s+)(?=(?:raw |final |background |optional |maybe |shayad |hum |main |we |no |add |include |the |online |aap |please ){0,4}(?:captions?|subtitles?|footage|music|runtime|duration|cut|video|reel|voiceover|login|payments?|gallery|photos?|budget|logo|कैप्शन|फुटेज|म्यूजिक)\b)|।|(?:,\s*|\s+(?:aur|lekin|magar)\s+)(?=(?:mujhe|hume|hum|aap|main|shayad|sirf|abhi|ek)\b)|(?<=\brequired)\s+and\s+|,\s*(?=(?:just|only)\b)|(?:,\s*|\s+(?:and|with|plus)\s+)(?=(?:[\w-]+ ){1,5}(?:optional|later|eventually|can wait|if possible|if feasible|would be nice|(?:is|are) (?:optional|excluded|not needed|not required))\b)|(?:[!?;\n]+|(?<!\bRs)[.](?=\s|$)|\s+\b(?:but|however|although|yet)\b\s+(?!not (?:now|in (?:the )?(?:first|initial) (?:version|release)))|(?:,\s*|\s+(?:and|with)\s+)(?=(?:would like to consider\b|might\b|consider\b|may\b|no\b|not\b|maybe\b|without\b|perhaps\b|possibly\b|we\b|i\b|please\b|add\b|include\b|exclude\b|need\b|must\b|keep\b|could\b|also\b|don['’]?t\b|do not\b|skip\b|avoid\b|later\b|optional\b|ideally\b|launch\b|budget\b|by \d))|\s+(?=(?:without|excluding|except)\b))/ig;
+  const cut=/(?<!background)(?<!no)(?<!maybe)(?<!add)(?<!include)(?<!skip)\s+(?=(?:captions?|subtitles?|(?:background )?music|voice[ -]?over)\s+(?:nahi|nhi|mat|optional|shayad|नहीं)\b)|\s+(?:and|aur)\s+(?=(?:we |i |hum |main |aap )?(?:will )?(?:provide|supply|share|send|footage|raw footage)\b)|\s+and\s+(?=(?:optional |no |maybe |add )?(?:captions?|subtitles?|background music)\b(?:.{0,16}\boptional\b|.{0,16}\bnahi\b))|\s+(?:aur|lekin|magar)\s+|,\s*(?=(?:final |raw |mujhe |ek |shayad |abhi |aap |hum |main |sirf |music |subtitles? |captions? |footage ))|\s+with\s+(?=(?:optional |no )?(?:captions?|subtitles?|background music)\b)|(?:[।]+|,\s*|\s+(?:lekin|magar|but)\s+)(?=(?:raw |final |background |optional |maybe |shayad |hum |main |we |no |add |include |the |online |aap |please ){0,4}(?:captions?|subtitles?|footage|music|runtime|duration|cut|video|reel|voiceover|login|payments?|gallery|photos?|budget|logo|कैप्शन|फुटेज|म्यूजिक)\b)|।|(?:,\s*|\s+(?:aur|lekin|magar)\s+)(?=(?:mujhe|hume|hum|aap|main|shayad|sirf|abhi|ek)\b)|(?<=\brequired)\s+and\s+|,\s*(?=(?:just|only)\b)|(?:,\s*|\s+(?:and|with|plus)\s+)(?=(?:[\w-]+ ){1,5}(?:optional|later|eventually|can wait|if possible|if feasible|would be nice|(?:is|are) (?:optional|excluded|not needed|not required))\b)|(?:[!?;\n]+|(?<!\bRs)[.](?=\s|$)|\s+\b(?:but|however|although|yet)\b\s+(?!not (?:now|in (?:the )?(?:first|initial) (?:version|release)))|(?:,\s*|\s+(?:and|with)\s+)(?=(?:would like to consider\b|might\b|consider\b|may\b|no\b|not\b|maybe\b|without\b|perhaps\b|possibly\b|we\b|i\b|please\b|add\b|include\b|exclude\b|need\b|must\b|keep\b|could\b|also\b|don['’]?t\b|do not\b|skip\b|avoid\b|later\b|optional\b|ideally\b|launch\b|budget\b|by \d))|\s+(?=(?:without|excluding|except|bina|बिना)(?:\s|$)))/ig;
   let cursor=0;
   for(const end of [...source.matchAll(cut),{index:source.length,0:''}]){
     const raw=source.slice(cursor,end.index), clause=raw.trim().replace(/^[•*-]\s*/,'').replace(/,$/,'');
@@ -351,14 +360,27 @@ function review(source) {
     cursor=end.index+end[0].length;
     if(!clause||/^(hi|hey|hello|thanks|thank you|regards|please|dear team)\b[ ,!]*$/i.test(clause)) continue;
     const say=(kind,text,key,q,rank)=>add(kind,text,clause,offset,key,q,rank);
-    const neg=denied.test(clause)||/\b(?:nahi+n?|nhi|nahin|mat|bina)\b|नहीं|मत\s/i.test(clause);
+    const neg=denied.test(clause)||/\b(?:nahi+n?|nhi|nahin|mat|bina)\b|बिना|नहीं|मत\s/i.test(clause);
     const unsure=/\b(?:shayad|shaayad|ho sake|agar|baad me[i]?n?|optional|maybe|possibly|if possible|might|later)\b|शायद/i.test(clause)||end[0].includes('?');
     // Classify the original clause directly. Never translate or re-index the evidence.
     const supply=/\b(?:footage|raw clips?)\b|फुटेज/i.test(clause);
     const client=/\b(?:hum|ham|main|mai|client|we|i|our team)\b|हम|मैं/i.test(clause);
     const editor=/\b(?:aap|tum|you|editor)\b|आप/i.test(clause);
     const offers=/\b(?:provide|send|share|supply|give|source|milega|milegaa|dega|degi|bhej\w*|den\w*|deng\w*|du[nm]g\w*|doge|dega|degi|de do|de den\w*|hamari taraf)\b|देंगे|दूंगा|भेज/i.test(clause);
-    const time=clause.match(/\b\d+(?:\.\d+)?[ -]?(?:seconds?|secs?|s|minutes?|mins?|min)\b|\d+\s*(?:सेकंड|मिनट)/i);
+    // A source duration is not an output specification. Keep the full original
+    // clause for highlighting even when only the target becomes a task.
+    const conversion=clause.match(/\b(?:edit|trim|cut|turn|convert|reduce)\b.*?(\d+(?:\.\d+)?[ -]?(?:hours?|hrs?|minutes?|mins?|seconds?|secs?|s))\b.*?\b(?:into|to|down to)\s+(?:an? )?(\d+(?:\.\d+)?[ -]?(?:minutes?|mins?|seconds?|secs?|s))\b(?:\s+(?:long |short |instagram |youtube )*(video|reel|short|clip))?/i);
+    if(conversion && !neg){
+      say('fact','Source length · '+conversion[1],'sourceLength');
+      say(unsure?'unclear':'fact','Final runtime · '+conversion[2],'runtime',unsure?'What final duration should I use?':'',1);
+      const target=(conversion[3]||'video').toLowerCase();
+      say(unsure?'unclear':'task','Edit the '+target,target,unsure?'Should I edit the '+target+'?':'',1);
+      continue;
+    }
+    const time=clause.match(/\b\d+(?:\.\d+)?(?:\s*(?:-|–|—|to)\s*\d+(?:\.\d+)?)?[ -]?(?:seconds?|secs?|s|minutes?|mins?|min)\b|\d+\s*(?:सेकंड|मिनट)/i);
+    if(supply && !neg && !unsure && /\b(?:provided|sent|supplied|shared) by (?:us|me|the client)\b/i.test(clause)){
+      say('fact','Client supplies the footage','footage');continue;
+    }
     if(supply && (offers||client||editor||neg)){
       if(neg||/cannot/i.test(clause)||unsure||client===editor||!offers)say('unclear',clause,'footage','Who will supply the source footage?',1);
       else say('fact',client?'Client supplies the footage':'Editor sources the footage','footage');
@@ -368,6 +390,19 @@ function review(source) {
       say(unsure?'unclear':'fact','Final runtime · '+time[0],'runtime',unsure?'What final running time should I use?':'',1);
       if(clause===time[0])continue;
       if(!/edit|create|make|build|produce|bana|chahiye.*(?:video|reel)/i.test(clause)&&/final cut|runtime|length|duration|final [0-9]/i.test(clause)&&!/captions?|music/i.test(clause))continue;
+    }
+    // Shared exclusions apply to every named asset, including "no music or voiceover".
+    const assets=[['captions',/\b(?:captions?|subtitles?)\b|कैप्शन/i,'captions'],
+      ['music',/\bmusic\b|म्यूजिक/i,'background music'],['voiceover',/\bvoice[ -]?over\b/i,'voice-over']]
+      .filter(([,pattern])=>pattern.test(clause));
+    if(assets.length>1 && !/video|reel|website|logo|poster|payment|login/i.test(clause)){
+      for(const [key,,label] of assets){
+        const sharedBan=neg&&/^(?:no|without|skip|exclude|remove|avoid|do not include|don't add)\b/i.test(clause);
+        if(unsure||neg&&!sharedBan||!neg&&/\bor\b/i.test(clause))
+          say('unclear','Confirm whether to include '+label+'.',key,'Should I include '+label+'?',1);
+        else say(sharedBan?'out':'task',sharedBan?firstUpper(label):'Add '+label,key);
+      }
+      continue;
     }
     if(/^(?:(?:please|add|include|no|skip|without|shayad|optional|maybe|english|hindi|haan|yes|do not|remove|the|background|avoid|also|abhi|sirf)\s*[, ]\s*)*(?:captions?|subtitles?|music|voice[ -]?over|कैप्शन|म्यूजिक)(?![a-z])/i.test(clause)&&!/(?:video|reel|website|logo|poster|payment|login)\b/i.test(clause)){
       const key=/caption|subtitle|कैप्शन/i.test(clause)?'captions':/voice/i.test(clause)?'voiceover':'music';
@@ -906,7 +941,7 @@ modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().l
 $('help').onclick=()=>dialog('How it works',
  el('p','','Paste one short English or Hinglish request or choose an example. Generate a brief to review the original wording alongside the proposed scope.'),
  el('p','','Edit any line directly. Use the quote icon to check the evidence and the dropdown to change a label. Undo restores up to 20 recent changes. Only confirmed deliverables appear on the checklist.'),
- el('p','','In Questions, choose a tone and edit a message. Use Add client reply to review proposed changes. Conflicting changes require a choice. Preview exports text or Markdown. Nothing is sent to the client.'),
+ el('p','','In Questions, choose a tone and edit a message. Use Add client reply to review proposed changes. Conflicting changes require a choice. Use Preview & export for text or Markdown downloads. Nothing is sent to the client.'),
  el('p','meta','BriefReady uses local rules and can miss context. Check important details before sharing. Drafts recover on refresh when tab storage is available. Use Versions to reopen or compare approvals.'),
  button('Got it',()=>modal.close(),'primary'));
 function count(){
@@ -930,7 +965,7 @@ function showEntry(value){
   input.value=value;count();$('workspace').hidden=true;$('entry').hidden=false;$('reset').hidden=true;
   window.scrollTo(0,0);input.focus({preventScroll:true});
 }
-$('reset').onclick=()=>confirmChange('Start a new request?','This clears the current draft. Copy anything you want to keep first.',()=>{state=null;dirty=false;selected=null;clearHistory();$('quotation').replaceChildren();$('panel').replaceChildren();$('content').replaceChildren();showEntry('')});
+$('reset').onclick=()=>confirmChange('Start a new request?','This clears the current draft. Save a version or use Preview & export to keep a copy first.',()=>{state=null;dirty=false;selected=null;clearHistory();$('quotation').replaceChildren();$('panel').replaceChildren();$('content').replaceChildren();showEntry('')});
 $('revise').onclick=()=>showEntry(state.source);
 $('requestForm').onsubmit=e=>{
   e.preventDefault();
@@ -1271,6 +1306,11 @@ function proposalsView(s){
     };
     label.append(check,inner);box.append(label);
   }
+  if(state.messages?.at(-1)===s){
+    dialog('Reply already saved',el('p','','The last reply is identical. Your brief and history are unchanged.'),
+      button('Done',()=>modal.close(),'primary'),button('Edit reply',()=>incoming(s),'link'));
+    return;
+  }
   if(!ps.length)box.append(el('p','meta','No new decisions recognised. Save the message for reference, then edit the brief or answer a question directly.'));
   update();
   dialog('Review changes',el('blockquote','',s),el('p','meta','Only checked changes affect the brief. Conflicts start unchecked. The full reply is kept for reference.'),box,diff,apply,button('Edit reply',()=>incoming(s),'link'));
@@ -1330,8 +1370,14 @@ function recover(){
 }
 function remember(){
   const entry=$('entry').hidden?null:input.value;
+  const tooLong=entry!==null && entry.length>5000;
   $('saveApproval').hidden=entry!==null;
   try{
+    if(tooLong){
+      // Do not persist arbitrarily large pastes or discard the previous valid draft.
+      $('recovery').textContent='This long request won’t be saved. Shorten it before refreshing.';
+      return;
+    }
     if(!state&&!entry)sessionStorage.removeItem(draftKey);
     else sessionStorage.setItem(draftKey,JSON.stringify({draft:state,view,entry}));
     $('recovery').textContent=state||entry?'Draft saved in this tab':'Drafts recover on refresh in this tab';
@@ -1348,6 +1394,9 @@ function saveVersion(){
   const save=button('Save approved version',()=>{
     const label=name.value.trim();
     if(!modal.open||save.disabled)return;
+    if(!state.items.some(i=>i.text.trim())&&!state.gaps.some(i=>i.q?.trim())){
+      err.textContent='Add a finding or a question before saving.';return
+    }
     if(!label){err.textContent='Enter a version name.';name.focus();return}
     const key=prefix+label.toLowerCase();
     try{
