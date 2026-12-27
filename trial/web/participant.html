@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BriefReady • Participant task</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7ff;color:#17284a;font:16px/1.5 Arial,sans-serif}main{max-width:940px;margin:auto;padding:25px 18px 60px}
+h1{font:700 35px Georgia;margin:12px 0}h2{font:700 24px Georgia}small{font-weight:bold;letter-spacing:1.6px;color:#2149c8}
+p{margin:10px 0 16px}section,details{background:white;border:1px solid #d1dcf7;padding:18px;margin-bottom:14px;border-radius:14px}
+summary{cursor:pointer;font-weight:bold}label{display:block;color:#3a4d75;font-weight:600;font-size:14px}select,textarea,input{margin:5px 0 10px;width:100%;font:16px Arial;padding:10px;border:1px solid #a3b3d4;border-radius:6px;color:#152648;background:white}
+textarea{resize:vertical}button{font:600 15px Arial;padding:12px 16px;color:white;background:#244ce3;border:0;border-radius:7px;cursor:pointer;margin:4px 5px 4px 0}button:disabled{opacity:.55}button.sub{background:#dde8ff;color:#153b9d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}output{display:block;padding:12px;background:#edf9f4;color:#075742;border-radius:6px;margin:9px 0}blockquote{margin:12px 0;border-left:3px solid #244ce3;padding:12px 15px;background:#f1f5ff}
+#status{color:#804000}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px}summary span{font-weight:400;color:#2458b6}hr{border:none;border-top:1px solid #ccd6ed}
+
+:root{color-scheme:light}
+a{color:#2148cb}button:hover,.launch:hover{filter:brightness(.93)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b34d05;outline-offset:4px}
+.notice{padding:14px 17px;background:#fff3d9;border-radius:10px;color:#723f0c}
+input,select,textarea{min-width:0}select{appearance:none;padding-right:28px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M3 4l5 5 5-5' fill='none' stroke='%233a4d75' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 9px center}
+@media(max-width:540px){h1{font-size:29px}main{padding:20px 14px}section,details{padding:14px}button{margin-right:0}}
+
+main{max-width:740px;padding-top:clamp(26px,8vh,86px)}
+h1{margin:24px 0 12px;font-size:clamp(31px,5vw,43px);line-height:1.14}
+header{padding-bottom:18px;border-bottom:1px solid #c8d3ef;color:#445879;font-size:14px}
+.brand{display:flex;align-items:center;gap:10px;color:#132650;font:bold 22px Georgia}
+section{margin:25px 0 22px;padding:clamp(18px,4vw,30px);box-shadow:0 8px 30px #14357d09}
+blockquote{margin:14px 0 23px;font-size:19px;line-height:1.55;background:transparent;padding:0 0 0 16px;user-select:all}
+.launch{display:inline-block;font:600 15px Arial;padding:12px 16px;text-decoration:none;background:#234bdc;color:white;border-radius:7px}
+nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+nav button{margin:0}
+#copied:empty{display:none}#copied{margin-bottom:0;color:#17593f}
+.foot{color:#4a607e;font-size:15px}
+</style><main>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" width="34" height="34"><rect x="1" y="1" width="34" height="34" rx="9" fill="#244ce3"/><path d="M10 12h16M10 18h9M10 24h5M19 23l3 3 6-8" stroke="white" fill="none" stroke-width="2.5" stroke-linecap="round"/></svg>BriefReady</div>WEBNEX · Round 3</header>
+<h1>Prepare a brief for a bakery</h1>
+<p>You are a freelancer preparing a quote. Use BriefReady on your own to turn this client message into a project brief you would be willing to send back.</p>
+<section><small>CLIENT MESSAGE</small>
+<blockquote id="message">Build a one-page bakery website. Add a cake enquiry form. No online payments. No login. Budget ₹15,000.</blockquote>
+<nav><button class="sub" id="copy">Copy client message</button><a class="launch" href="/" target="_blank" rel="noopener noreferrer">Open BriefReady</a></nav>
+<p role="status" id="copied"></p></section>
+<p>Save the finished brief as a file and show the observer the file. Tell the observer when you are finished or want to stop.</p>
+<p class="foot">Use only the fictional message. In-app help is allowed. You may stop at any time.</p>
+</main><script>
+document.getElementById('copy').onclick=async()=>{
+ const m=document.getElementById('message'),s=document.getElementById('copied');
+ try{await navigator.clipboard.writeText(m.textContent);s.textContent='Client message copied.'}
+ catch{const r=document.createRange();r.selectNodeContents(m);window.getSelection().removeAllRanges();window.getSelection().addRange(r);s.textContent='Use Copy on the selected text.'}
+}
+</script></html>
