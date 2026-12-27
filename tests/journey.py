@@ -14,7 +14,7 @@ def journey(browser, width):
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.set_default_timeout(9000)
     page.goto(URL)
-    app = page.frame_locator("iframe").first
+    app = page if os.getenv("BRIEFREADY_STATIC") else page.frame_locator("iframe").first
     loc = app.locator
 
     def js(expr):
@@ -71,6 +71,7 @@ def journey(browser, width):
         loc("#request").fill(invalid)
         click("#requestForm .primary")
         assert loc("#error").inner_text()
+    assert "won’t be saved" in loc("#recovery").inner_text()
     loc("#request").fill(REQUEST)
     page.reload()
     loc("#request").wait_for()
@@ -90,7 +91,8 @@ def journey(browser, width):
     assert js("tasks().some(i=>i.text.includes('reservation form')) && !tasks().some(i=>i.text.includes('enquiry'))")
     assert js("state.items.some(i=>i.text.includes('15,000'))")
     reply("Reserve the slot immediately. Budget ₹25,000.")
-    btn("Save reply only").click()
+    assert "Reply already saved" in loc("#modalTitle").inner_text()
+    btn("Done").click()
     assert js("state.messages.length===1")
     save("Reservation")
     page.reload()
@@ -112,6 +114,7 @@ def journey(browser, width):
     click('[data-demo="4"]')
     generate()
     shot("reel")
+    assert js("questions().length === 4")
     assert js("state.items.every(i=>state.source.slice(i.start,i.start+i.quote.length)===i.quote)")
     assert js("state.items.some(i=>i.key==='captions'&&i.kind==='unclear') && !tasks().some(i=>/caption/i.test(i.text))")
     assert js("state.items.some(i=>i.key==='footage'&&i.kind==='fact') && state.items.some(i=>i.key==='music'&&i.kind==='out')")
@@ -149,6 +152,7 @@ def journey(browser, width):
     page.reload()
     loc("#progress").wait_for()
     assert loc("#panel input").first.is_checked()
+    assert btn("Preview & export").is_visible()
     click("#preview")
     for ext in ["txt", "md"]:
         if ext == "md":
@@ -178,6 +182,6 @@ if __name__ == "__main__":
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
         print("Chromium", browser.version)
-        for width in (1280, 390, 320):
+        for width in map(int, os.getenv("WIDTHS", "1280,1024,768,430,390,320").split(",")):
             journey(browser, width)
         browser.close()
