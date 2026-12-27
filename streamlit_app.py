@@ -353,8 +353,13 @@ function review(source) {
   }
   // Split at sentence edges and polarity changes, retaining the original indices.
   const cut=/(?<!background)(?<!no)(?<!maybe)(?<!add)(?<!include)(?<!skip)\s+(?=(?:captions?|subtitles?|(?:background )?music|voice[ -]?over)\s+(?:nahi|nhi|mat|optional|shayad|नहीं)\b)|\s+(?:and|aur)\s+(?=(?:we |i |hum |main |aap )?(?:will )?(?:provide|supply|share|send|footage|raw footage)\b)|\s+and\s+(?=(?:optional |no |maybe |add )?(?:captions?|subtitles?|background music)\b(?:.{0,16}\boptional\b|.{0,16}\bnahi\b))|\s+(?:aur|lekin|magar)\s+|,\s*(?=(?:final |raw |mujhe |ek |shayad |abhi |aap |hum |main |sirf |music |subtitles? |captions? |footage ))|\s+with\s+(?=(?:optional |no )?(?:captions?|subtitles?|background music)\b)|(?:[।]+|,\s*|\s+(?:lekin|magar|but)\s+)(?=(?:raw |final |background |optional |maybe |shayad |hum |main |we |no |add |include |the |online |aap |please ){0,4}(?:captions?|subtitles?|footage|music|runtime|duration|cut|video|reel|voiceover|login|payments?|gallery|photos?|budget|logo|कैप्शन|फुटेज|म्यूजिक)\b)|।|(?:,\s*|\s+(?:aur|lekin|magar)\s+)(?=(?:mujhe|hume|hum|aap|main|shayad|sirf|abhi|ek)\b)|(?<=\brequired)\s+and\s+|,\s*(?=(?:just|only)\b)|(?:,\s*|\s+(?:and|with|plus)\s+)(?=(?:[\w-]+ ){1,5}(?:optional|later|eventually|can wait|if possible|if feasible|would be nice|(?:is|are) (?:optional|excluded|not needed|not required))\b)|(?:[!?;\n]+|(?<!\bRs)[.](?=\s|$)|\s+\b(?:but|however|although|yet)\b\s+(?!not (?:now|in (?:the )?(?:first|initial) (?:version|release)))|(?:,\s*|\s+(?:and|with)\s+)(?=(?:would like to consider\b|might\b|consider\b|may\b|no\b|not\b|maybe\b|without\b|perhaps\b|possibly\b|we\b|i\b|please\b|add\b|include\b|exclude\b|need\b|must\b|keep\b|could\b|also\b|don['’]?t\b|do not\b|skip\b|avoid\b|later\b|optional\b|ideally\b|launch\b|budget\b|by \d))|\s+(?=(?:without|excluding|except|bina|बिना)(?:\s|$)))/ig;
+  // Keep lists with a shared qualifier together so the first item never
+  // becomes approved work just because the qualifier follows the second.
+  const grouped=/\b(?:captions?|subtitles?|(?:background )?music|voice[ -]?over)(?:\s+(?:and|aur|or)\s+(?:captions?|subtitles?|(?:background )?music|voice[ -]?over)){1,3}\s+(?:(?:are|both|dono)\s+)*(?:optional|shayad|nahi|nhi|not needed|not required)\b/ig;
+  const ranges=Array.from(source.matchAll(grouped),m=>[m.index,m.index+m[0].length]);
+  const breaks=Array.from(source.matchAll(cut)).filter(b=>!ranges.some(([start,end])=>start<b.index && b.index<end));
   let cursor=0;
-  for(const end of [...source.matchAll(cut),{index:source.length,0:''}]){
+  for(const end of [...breaks,{index:source.length,0:''}]){
     const raw=source.slice(cursor,end.index), clause=raw.trim().replace(/^[•*-]\s*/,'').replace(/,$/,'');
     const offset=cursor+raw.indexOf(clause);
     cursor=end.index+end[0].length;
@@ -363,10 +368,10 @@ function review(source) {
     const neg=denied.test(clause)||/\b(?:nahi+n?|nhi|nahin|mat|bina)\b|बिना|नहीं|मत\s/i.test(clause);
     const unsure=/\b(?:shayad|shaayad|ho sake|agar|baad me[i]?n?|optional|maybe|possibly|if possible|might|later)\b|शायद/i.test(clause)||end[0].includes('?');
     // Classify the original clause directly. Never translate or re-index the evidence.
-    const supply=/\b(?:footage|raw clips?)\b|फुटेज/i.test(clause);
-    const client=/\b(?:hum|ham|main|mai|client|we|i|our team)\b|हम|मैं/i.test(clause);
-    const editor=/\b(?:aap|tum|you|editor)\b|आप/i.test(clause);
-    const offers=/\b(?:provide|send|share|supply|give|source|milega|milegaa|dega|degi|bhej\w*|den\w*|deng\w*|du[nm]g\w*|doge|dega|degi|de do|de den\w*|hamari taraf)\b|देंगे|दूंगा|भेज/i.test(clause);
+    const supply=/\b(?:footage|(?:raw|video) clips?)\b|फुटेज/i.test(clause);
+    const client=/\b(?:hum|ham|main|mai|client|we|i|our team|(?:meri|hamari|humari) (?:taraf|side) se)\b|हम|मैं/i.test(clause);
+    const editor=/\b(?:aap|tum|you|editor|(?:aapki|tumhari) (?:taraf|side) se)\b|आप/i.test(clause);
+    const offers=/\b(?:provides?|sends?|shares?|supply|supplies|gives?|sources?|(?:meri|hamari|humari|aapki|tumhari) (?:taraf|side) se|milega|milegaa|dega|degi|bhej\w*|den\w*|deng\w*|du[nm]g\w*|doge|dega|degi|de do|de den\w*|hamari taraf)\b|देंगे|दूंगा|भेज/i.test(clause);
     // A source duration is not an output specification. Keep the full original
     // clause for highlighting even when only the target becomes a task.
     const conversion=clause.match(/\b(?:edit|trim|cut|turn|convert|reduce)\b.*?(\d+(?:\.\d+)?[ -]?(?:hours?|hrs?|minutes?|mins?|seconds?|secs?|s))\b.*?\b(?:into|to|down to)\s+(?:an? )?(\d+(?:\.\d+)?[ -]?(?:minutes?|mins?|seconds?|secs?|s))\b(?:\s+(?:long |short |instagram |youtube )*(video|reel|short|clip))?/i);
@@ -378,15 +383,29 @@ function review(source) {
       continue;
     }
     const time=clause.match(/\b\d+(?:\.\d+)?(?:\s*(?:-|–|—|to)\s*\d+(?:\.\d+)?)?[ -]?(?:seconds?|secs?|s|minutes?|mins?|min)\b|\d+\s*(?:सेकंड|मिनट)/i);
+    if(time && !neg && !unsure && /raw (?:footage|clips?)|source (?:footage|video)/i.test(clause) && !/final|runtime|deadline|delivery|within/i.test(clause)){
+      say('fact','Source length · '+time[0],'sourceLength');
+      if(!offers && !client && !editor)continue;
+    }
     if(supply && !neg && !unsure && /\b(?:provided|sent|supplied|shared) by (?:us|me|the client)\b/i.test(clause)){
       say('fact','Client supplies the footage','footage');continue;
+    }
+    if(supply && !neg && !unsure && /\b(?:provided|sent|supplied|shared) by (?:you|(?:the )?editor)\b/i.test(clause)){
+      say('fact','Editor sources the footage','footage');continue;
     }
     if(supply && (offers||client||editor||neg)){
       if(neg||/cannot/i.test(clause)||unsure||client===editor||!offers)say('unclear',clause,'footage','Who will supply the source footage?',1);
       else say('fact',client?'Client supplies the footage':'Editor sources the footage','footage');
-      if(!/video|reel|final cut/i.test(clause))continue;
+      if(!/\bvideo(?! clips?)|reel|final cut/i.test(clause))continue;
     }
-    if(time && !neg && (/video|reel|final|duration|runtime|length|cut|लंबाई|वीडियो/i.test(clause)||clause===time[0]) && (!supply||/final/i.test(clause)) && !/delivery|within|deadline|raw footage/i.test(clause)){
+    const bound=time && clause.slice(0,time.index).match(/\b(?:under|below|less than|no more than|up to|at most|at least|over|around|about)\s*$/i);
+    if(bound && !supply && !/deadline|delivery|within|by tomorrow/i.test(clause) &&
+       (/video|reel|runtime|final|cut|duration|length/i.test(clause)||/^(?:(?:keep it|make it|it should be)\s+)?(?:under|below|less than|no more than|up to|at most|at least|over|around|about)\b/i.test(clause)&&items.some(i=>i.kind==='task'&&/reel|video/i.test(i.text))) &&
+       (!neg||/^no more than/i.test(bound[0]))){
+      say(unsure?'unclear':'fact','Final runtime · '+bound[0]+time[0],'runtime',unsure?'What final running time should I use?':'',1);
+      if(!/\b(?:reel|video)\b/i.test(clause))continue;
+    }
+    if(time && !bound && !neg && (/video|reel|final|duration|runtime|length|cut|लंबाई|वीडियो/i.test(clause)||clause===time[0]) && (!supply||/final/i.test(clause)) && !/delivery|within|deadline|raw footage/i.test(clause)){
       say(unsure?'unclear':'fact','Final runtime · '+time[0],'runtime',unsure?'What final running time should I use?':'',1);
       if(clause===time[0])continue;
       if(!/edit|create|make|build|produce|bana|chahiye.*(?:video|reel)/i.test(clause)&&/final cut|runtime|length|duration|final [0-9]/i.test(clause)&&!/captions?|music/i.test(clause))continue;
@@ -397,7 +416,7 @@ function review(source) {
       .filter(([,pattern])=>pattern.test(clause));
     if(assets.length>1 && !/video|reel|website|logo|poster|payment|login/i.test(clause)){
       for(const [key,,label] of assets){
-        const sharedBan=neg&&/^(?:no|without|skip|exclude|remove|avoid|do not include|don't add)\b/i.test(clause);
+        const sharedBan=neg&&(/^(?:no|without|skip|exclude|remove|avoid|do not include|don't add)\b/i.test(clause)||/\b(?:and|aur|or)\b.*\b(?:nahi|nhi|not needed|not required)\b/i.test(clause));
         if(unsure||neg&&!sharedBan||!neg&&/\bor\b/i.test(clause))
           say('unclear','Confirm whether to include '+label+'.',key,'Should I include '+label+'?',1);
         else say(sharedBan?'out':'task',sharedBan?firstUpper(label):'Add '+label,key);

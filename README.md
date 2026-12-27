@@ -7,11 +7,13 @@ A freelancer can turn a client's message into a scope, check the source of each 
 
 ## Published version
 
+Give two bilingual readers the [independent language review](https://briefready-webnex.onrender.com/review/) after the bakery trial. They enter their own interpretations first, compare them to the app and download their anonymous review. Keep both returned files private. No review is uploaded automatically.
+
 The [participant task](https://briefready-webnex.onrender.com/trial/) is the only trial link participants need. The [observer log](https://briefready-webnex.onrender.com/observer/) contains the scoring key. Anyone with the observer URL can open a blank form. Records stay in that browser profile. Download results after each session, especially before closing a private window. A change of website address does not migrate saved data.
 
 On 27 December 2026, the Render app at revision a8f7b1c passed 120/120 built-in checks. The observer form and participant task opened without sign-in, and Open BriefReady led to the app. The app HTML matched the previously tested export byte for byte.
 
-For the static build, use a clean clone and run `python build_static.py` from the repository root, then `python -m http.server 8080 --bind 127.0.0.1 --directory public`. Visit [the static app](http://127.0.0.1:8080/), [participant task](http://127.0.0.1:8080/trial/) and [observer log](http://127.0.0.1:8080/observer/). The build regenerates the three HTML files in public/ and consumes the generated offline file. The hosted site uses the same build command and publish directory with automatic deployment off.
+For the static build, use a clean clone and run `python build_static.py` from the repository root, then `python -m http.server 8080 --bind 127.0.0.1 --directory public`. Visit [the static app](http://127.0.0.1:8080/), [participant task](http://127.0.0.1:8080/trial/) [observer log](http://127.0.0.1:8080/observer/) and [language review](http://127.0.0.1:8080/review/). The build regenerates the four HTML files in public/ and consumes the generated offline file. The hosted site uses the same build command and publish directory with automatic deployment off.
 
 
 The separate Round 3 site serves the HTML extracted from the same streamlit_app.py used in this branch. It runs entirely in the browser. The Python wrapper is available for local verification. The two websites use separate browser storage. Saved versions stay on the origin where you created them. The public build is deployed separately from GitHub, so a branch edit does not update it automatically.
@@ -78,7 +80,11 @@ node tests/language.js
 python -m pip install playwright==1.62.0
 python -m playwright install chromium
 python tests/journey.py
+python build_static.py
+python tests/trial.py
 ```
+
+The trial test starts a temporary local server and uses synthetic entries in isolated profiles. Run `python export_offline.py` again before the offline test because the build moves the standalone HTML into public/.
 
 The browser test defaults to the local URL above. CHROMIUM may point to an installed Chromium executable. Set BRIEFREADY_SHOTS to an existing directory to capture desktop screenshots. Use a local test instance. Each width gets a clean profile. For the offline run, set BRIEFREADY_STATIC to 1, BRIEFREADY_URL to the file URI printed by the command below and WIDTHS to 1280,390,320 before running the same Python test. Remove BRIEFREADY_STATIC when returning to Streamlit.
 
@@ -86,7 +92,7 @@ The browser test defaults to the local URL above. CHROMIUM may point to an insta
 python -c "from pathlib import Path; print(Path('BriefReady_Round_3.html').resolve().as_uri())"
 ```
 
-**Observed on 27 December 2026 IST.** Node 24 ran all 120 checks and 18 additional request cases plus a reply regression. Playwright ran the Streamlit iframe in Chromium 158 at 1280, 1024, 768, 430, 390 and 320 CSS pixels. All six journeys passed. The offline HTML passed the same journey at 1280, 390 and 320 pixels. The browser repeats the 120 checks. Do not count these as unique new cases. Coverage includes validation, a duplicate name and repeated reply, storage errors, original approval recovery, comparison of nonadjacent versions, two export formats matching preview, and the college fest regression. The fest moves from two tasks and six questions to three tasks and four questions, retaining ₹15,000. Tests caught a negated footage offer and review identified confusing presentation of rejected proposals. Both were corrected. A second review found “bina login” incorrectly excluding a site, input footage length being used as output duration and a shared exclusion dropping one audio element. These cases are covered by the expanded tests. Repeated replies show a clear notice, oversize drafts prompt the user to shorten them and the download action is labelled Preview & export. The public Round 3 link opened without a sign-in prompt. Its 120 built-in checks passed. The Hinglish example retained the 45-second cut and optional captions on refresh. Both export options appeared. Physical phones, other browser engines and real participants remain unverified.
+**Observed on 27 December 2026 IST.** Node 24 ran all 120 checks and 30 additional request cases plus a reply regression. Playwright ran the Streamlit iframe in Chromium 158 at 1280, 1024, 768, 430, 390 and 320 CSS pixels. All six journeys passed. The offline HTML passed the same journey at 1280, 390 and 320 pixels. The browser repeats the 120 checks. Do not count these as unique new cases. Coverage includes validation, a duplicate name and repeated reply, storage errors, original approval recovery, comparison of nonadjacent versions, two export formats matching preview, and the college fest regression. The fest moves from two tasks and six questions to three tasks and four questions, retaining ₹15,000. Tests caught a negated footage offer and review identified confusing presentation of rejected proposals. Both were corrected. A second review found “bina login” incorrectly excluding a site, input footage length being used as output duration and a shared exclusion dropping one audio element. These cases are covered by the expanded tests. Repeated replies show a clear notice, oversize drafts prompt the user to shorten them and the download action is labelled Preview & export. The public Round 3 link opened without a sign-in prompt. Its 120 built-in checks passed. The Hinglish example retained the 45-second cut and optional captions on refresh. Both export options appeared. The additional tests cover shared optional music and captions, footage supplied by the client or editor, and duration bounds such as “under 30 seconds”. The three trial pages passed separate browser checks at 1280, 390 and 320 pixels. Trial downloads identify the build from RENDER_GIT_COMMIT, the Git checkout or a local marker. Earlier unverified rows keep a separate label. Physical phones, other browser engines and real participants remain unverified.
 
 ## Ownership and next steps
 

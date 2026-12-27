@@ -20,14 +20,14 @@ input,select,textarea{min-width:0}select{appearance:none;padding-right:28px;back
 <h1>Round 3 observer log</h1>
 <p>Only the observer should use this page. Anyone with this link can open the form. Entries stay in this browser profile. Use anonymous codes only and leave out names, emails and client data.</p><p class="notice"><b>Using Incognito?</b> Download your results before closing all private windows. Use the same regular browser profile to keep records between sessions.</p>
 <div id="status" role="status"></div>
-<section><small>PARTICIPANT TASK</small><p>Open the <a href="/" target="_blank" rel="noopener">Round 3 build</a> in a fresh browser profile. Ask permission to time the task and take anonymous notes. Share only the participant link when they are ready. Start the timer when they see the task and stop when they show a file or stop trying. Avoid giving hints.</p><p><a id="share" href="/trial/" target="_blank" rel="noopener noreferrer">Open participant task</a></p><button id="link">Copy participant link</button><span role="status" id="feedback"></span><details style="margin-top:14px"><summary>View task wording</summary></p>
+<section><small>PARTICIPANT TASK</small><p>Open the <a href="/" target="_blank" rel="noopener">Round 3 build</a> in a fresh browser profile. Ask permission to time the task and take anonymous notes. Share only the participant link when they are ready. Start the timer when they see the task and stop when they show a file or stop trying. Avoid giving hints.</p><p><a id="share" href="/trial/" target="_blank" rel="noopener noreferrer">Open participant task</a></p><button id="link">Copy participant link</button><span role="status" id="feedback"></span><details style="margin-top:14px"><summary>View task wording</summary>
 <blockquote id="task">You are a freelancer preparing a quote. Use BriefReady on your own to turn this client message into a project brief you would be willing to send back. Save the finished brief as a file and show the observer the file. Tell the observer when you are finished or want to stop.<br><br>Build a one-page bakery website. Add a cake enquiry form. No online payments. No login. Budget ₹15,000.<br><br>Use only the fictional message. In-app help is allowed. You may stop at any time.</blockquote>
 <button class="sub" id="copy">Copy participant task</button></details></section>
 <h2>Five independent attempts</h2>
 <p>Score the exported file. The two tasks are a one-page bakery site and an enquiry form. An automatic booking is outside the request. Both exclusions must be explicit and uncontradicted. Use “No file” if the person stopped or could not produce a readable download.</p>
 <output id="total"></output><div id="people"></div>
 <h2>Independent bilingual review</h2>
-<p>After the bakery trial, give two Hindi-English readers the cases below. Record their own reading first. Then compare with the app’s quotes and classifications. Do not suggest answers.</p>
+<p>After the bakery trial, share the <a href="/review/" target="_blank" rel="noopener">independent review page</a> with two Hindi-English readers. Save each returned file separately. Record their own reading first. Then compare with the app’s quotes and classifications. Do not suggest answers.</p>
 <section id="prompts"></section><div id="review"></div>
 <p>Download after each session. Upload the results file privately for the report. Save the download before clearing this device.</p>
 <button id="save2">Download anonymous results</button><button id="clear" class="sub">Clear local log</button>
@@ -42,12 +42,21 @@ $('link').onclick=async()=>{
 let data={};try{data=JSON.parse(localStorage.getItem(key)||'{}')||{};if(typeof data!=='object'||Array.isArray(data))data={}}catch{$('status').textContent='Could not read saved entries. Download before closing.'}
 const ids=['P1','P2','P3','P4','P5'], codes=['A','B','C','D','E'];
 function persist(){try{localStorage.setItem(key,JSON.stringify(data));$('status').textContent='Saved in this browser session. Download a backup.'}catch{$('status').textContent='Local storage unavailable. Download before closing.'}}
+function stamp(id){
+ const code=id.match(/^(?:P[1-5]|R[12][A-E])/)[0];
+ data[code+'Revision']??='__REVISION__';
+}
+// Older entries have no reliable per-record version. Preserve them as such.
+for(const k of Object.keys(data)){
+ const code=k.match(/^(?:P[1-5]|R[12][A-E])/i)?.[0];
+ if(code)data[code+'Revision']??='earlier build (unverified)';
+}
 function field(id,label,choices){
  const l=document.createElement('label');l.textContent=label;
  const e=document.createElement(Array.isArray(choices)?'select':choices==='notes'?'textarea':'input');e.id=id;
  if(Array.isArray(choices)){e.add(new Option('Choose…',''));choices.forEach(v=>e.add(new Option(v,v)))}
  if(choices==='seconds'){e.type='number';e.min=0;e.step=.1}
- e.value=data[id]??'';e.oninput=()=>{data[id]=e.value;persist();update()};l.append(e);return l;
+ e.value=data[id]??'';e.oninput=()=>{data[id]=e.value;stamp(id);persist();update()};l.append(e);return l;
 }
 const yn=['Yes','No'];
 for(const id of ids){
@@ -55,7 +64,7 @@ for(const id of ids){
  const grid=document.createElement('div');grid.className='grid';
  for(const [k,l,c] of [['time','Elapsed seconds','seconds'],['file','Readable file',['TXT','Markdown','No file']],['help','Observer gave help',yn],['stopped','Stopped early',yn],['scope','Both tasks correct',yn],['budget','Budget is ₹15,000',yn],['pay','Online payments excluded',yn],['login','Login excluded',yn]])grid.append(field(id+k,l,c));
  block.append(grid,field(id+'notes','Device / width and anonymous observations','notes'));$('people').append(block);
- $(id+'begin').onclick=()=>{if(data[id+'start']||data[id+'time'])return;data[id+'start']=Date.now();persist();update()};
+ $(id+'begin').onclick=()=>{if(data[id+'start']||data[id+'time'])return;data[id+'start']=Date.now();stamp(id);persist();update()};
  $(id+'end').onclick=()=>{if(!data[id+'start'])return;data[id+'time']=(Math.max(0,Date.now()-data[id+'start'])/1000).toFixed(1);$(id+'time').value=data[id+'time'];delete data[id+'start'];persist();update()};
 }
 cases.forEach((s,i)=>{let p=document.createElement('p');p.textContent=codes[i]+' · '+s;$('prompts').append(p)});
@@ -67,17 +76,17 @@ for(const r of ['R1','R2'])for(const c of codes){
 function update(){
  const results=[];let reviewed=0;
  for(const id of ids){
- const v=k=>data[id+k]||'',missing=v('file')==='No file',running=!!v('start');
+ const v=k=>typeof data[id+k]==='string'||k==='start'?data[id+k]||'':'',missing=v('file')==='No file',running=!!v('start');
  $(id+'begin').disabled=running||!!v('time');$(id+'end').disabled=!running;$(id+'time').disabled=running;
  for(const k of ['scope','budget','pay','login'])$(id+k).disabled=missing;
- const done=!running&&v('time')!==''&&Number(v('time'))>=0&&['file','help','stopped',...(missing?[]:['scope','budget','pay','login'])].every(k=>v(k));
+ const done=!running&&v('time')!==''&&Number.isFinite(Number(v('time')))&&Number(v('time'))>=0&&['file','help','stopped',...(missing?[]:['scope','budget','pay','login'])].every(k=>v(k));
  if(!done){$(id+'score').textContent=running?'Timing in progress':'Pending';continue}
  const missed=missing?null:Number(v('pay')==='No')+Number(v('login')==='No'),correct=!missing&&missed===0&&v('scope')==='Yes'&&v('budget')==='Yes',unaided=correct&&v('help')==='No'&&v('stopped')==='No';
- results.push({id,seconds:Number(v('time')),missed,correct,unaided,stopped:v('stopped')==='Yes'});
+ results.push({id,revision:v('Revision')||'unknown',seconds:Number(v('time')),missed,correct,unaided,stopped:v('stopped')==='Yes'});
  $(id+'score').textContent=v('time')+' s · '+(missing?'No file':missed+' exclusions missed')+' · '+(unaided?'Correct unaided':'No unaided success');
  }
  for(const r of ['R1','R2'])for(const c of codes){
- const id=r+c,done=['reading','actual','exact','match'].every(k=>(data[id+k]||'').trim());
+ const id=r+c,done=['reading','actual','exact','match'].every(k=>typeof data[id+k]==='string'&&data[id+k].trim());
  $(id+'status').textContent=done?'Recorded':'Pending';if(done)reviewed++;
  }
  const t=results.filter(a=>a.unaided).map(a=>a.seconds).sort((a,b)=>a-b),n=t.length,median=n?(t[Math.floor((n-1)/2)]+t[Math.floor(n/2)])/2:null;
@@ -86,7 +95,7 @@ function update(){
  return {results,median,reviewed};
 }
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('task').innerText);$('copy').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('task'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Select Copy from your device menu'}}
-$('save').onclick=$('save2').onclick=()=>{const report={app:'BriefReady Round 3',build:'120d46e7e6eb1d3cd1953f819ae3bcab42a7b99f',exported:new Date().toISOString(),...update(),raw:data};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.download='BriefReady_Results.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('save').onclick=$('save2').onclick=()=>{const report={app:'BriefReady Round 3',build:'__REVISION__',exported:new Date().toISOString(),...update(),raw:data};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.download='BriefReady_Results.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
 $('clear').onclick=()=>{if(confirm('Remove the local observations? Download your results first.')){try{localStorage.removeItem(key)}catch{}location.reload()}};
 update();
 </script></main></html>

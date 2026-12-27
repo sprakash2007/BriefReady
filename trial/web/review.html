@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>BriefReady • Hindi-English review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7ff;color:#17284a;font:16px/1.5 Arial,sans-serif}main{max-width:940px;margin:auto;padding:25px 18px 60px}
+h1{font:700 35px Georgia;margin:12px 0}h2{font:700 24px Georgia}small{font-weight:bold;letter-spacing:1.6px;color:#2149c8}
+p{margin:10px 0 16px}section,details{background:white;border:1px solid #d1dcf7;padding:18px;margin-bottom:14px;border-radius:14px}
+summary{cursor:pointer;font-weight:bold}label{display:block;color:#3a4d75;font-weight:600;font-size:14px}select,textarea,input{margin:5px 0 10px;width:100%;font:16px Arial;padding:10px;border:1px solid #a3b3d4;border-radius:6px;color:#152648;background:white}
+textarea{resize:vertical}button{font:600 15px Arial;padding:12px 16px;color:white;background:#244ce3;border:0;border-radius:7px;cursor:pointer;margin:4px 5px 4px 0}button:disabled{opacity:.55}button.sub{background:#dde8ff;color:#153b9d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}output{display:block;padding:12px;background:#edf9f4;color:#075742;border-radius:6px;margin:9px 0}blockquote{margin:12px 0;border-left:3px solid #244ce3;padding:12px 15px;background:#f1f5ff}
+#status{color:#804000}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px}summary span{font-weight:400;color:#2458b6}hr{border:none;border-top:1px solid #ccd6ed}
+
+:root{color-scheme:light}
+a{color:#2148cb}button:hover,.launch:hover{filter:brightness(.93)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b34d05;outline-offset:4px}
+.notice{padding:14px 17px;background:#fff3d9;border-radius:10px;color:#723f0c}
+input,select,textarea{min-width:0}select{appearance:none;padding-right:28px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M3 4l5 5 5-5' fill='none' stroke='%233a4d75' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 9px center}
+@media(max-width:540px){h1{font-size:29px}main{padding:20px 14px}section,details{padding:14px}button{margin-right:0}}
+</style><main>
+<header><small>WEBNEX / BRIEFREADY</small>Round 3</header>
+<h1>Hindi-English review</h1>
+<p>Work independently. Use these fictional messages only. Leave out names and contact details. You may stop at any time.</p>
+<section><h2>Read the messages first</h2>
+<p>For each case, write what you think the client has confirmed, left open or excluded. Include the source of the footage and the final length where stated. Keep any uncertainty in your answer.</p>
+<div id="cases"></div>
+<button id="next">Compare with BriefReady</button><p role="status" id="hint"></p></section>
+<section hidden id="step2"><h2>Compare your reading</h2>
+<p>Open <a href="/" rel="noopener" target="_blank">BriefReady</a> and check each message against your notes. Use a fresh request for A through D. For E, recreate A, add E as a reply, then accept only the duration and captions. Check which earlier decisions remained in place.</p>
+<div id="reviews"></div>
+<button id="download">Download anonymous review</button>
+<p id="result" role="status"></p></section>
+<p class="notice" id="storage">Answers stay in this tab. Download the completed review and return it privately to the organiser. This page sends nothing automatically.</p>
+</main><script>
+const cases=['Mujhe 30 sec ki reel chahiye, footage main bhejunga, captions optional hai aur music mat lagana.','Ek reel bana do. Footage aap provide karna. Captions nahi chahiye. Final duration 1 minute.','Video edit kar do. फुटेज हम देंगे। कैप्शन शायद चाहिए। Music नहीं चाहिए। Final cut 30 सेकंड.','Ek website chahiye, login nahi chahiye aur gallery shayad baad mein. Budget ₹9,000.','Reply to A — Captions add kar do. Final cut 45 seconds ka rakho. Footage aap provide karna.'];
+const $=id=>document.getElementById(id),key='br.review.__REVISION__';
+const codes=['A','B','C','D','E'];
+let notes={};
+try{const saved=JSON.parse(sessionStorage.getItem(key));if(saved&&typeof saved==='object'&&!Array.isArray(saved))notes=saved}catch{}
+function persist(){try{sessionStorage.setItem(key,JSON.stringify(notes))}catch{$('storage').textContent='Storage unavailable. Finish and download before leaving or refreshing.'}}
+function add(id,text,parent,choice=false){
+ const l=document.createElement('label'),field=document.createElement(choice?'select':'textarea');
+ l.textContent=text;field.id=id;
+ if(choice){field.add(new Option('Choose…',''));for(const s of ['Yes','No','Uncertain'])field.add(new Option(s,s))}
+ else{field.rows=3;field.maxLength=1600}
+ field.value=typeof notes[id]==='string'?notes[id]:'';
+ field.oninput=()=>{notes[id]=field.value;persist();$('result').textContent='';$('hint').textContent=''};
+ l.append(field);$(parent).append(l);
+}
+for(const [i,c] of codes.entries()){
+ const q=document.createElement('blockquote');q.textContent=c+' · '+cases[i];$('cases').append(q);
+ add(c+'reading','Your reading of '+c,'cases');
+ const title=document.createElement('h3');title.textContent='Case '+c;$('reviews').append(title);
+ add(c+'actual','What did the app show? Record anything you would change.','reviews');
+ add(c+'quotes','Did the quotes match the message exactly?','reviews',true);
+ add(c+'agreement','Do you agree with the classification?','reviews',true);
+}
+function valid(keys,box){
+ for(const c of codes)for(const k of keys){
+ const f=$(c+k);
+ if(!f.value.trim()){$(box).textContent='Complete the highlighted field in case '+c+'.';f.focus();return false}
+ }
+ return true
+}
+function compare(){
+ if(!valid(['reading'],'hint'))return;
+ $('step2').hidden=false;notes.started=true;persist();
+ for(const c of codes)$(c+'reading').readOnly=true;
+ $('next').textContent='Go to comparison';
+}
+$('next').onclick=()=>{compare();if(!$('step2').hidden)$('step2').scrollIntoView()};
+if(notes.started)compare();
+$('download').onclick=()=>{
+ if(!valid(['reading','actual','quotes','agreement'],'result'))return;
+ const rows=codes.map(c=>Object.fromEntries([['case',c],...['reading','actual','quotes','agreement'].map(k=>[k,$(c+k).value.trim()])]));
+ const result={build:'__REVISION__',exported:new Date().toISOString(),rows};
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
+ a.download='BriefReady_Language_Review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ $('result').textContent='Check your downloads and return the file privately to the organiser.';
+};
+</script></html>

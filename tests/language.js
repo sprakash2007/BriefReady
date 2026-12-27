@@ -33,7 +33,19 @@ const cases=[
  ['Reel edit karo. Shayad captions add karo. No voiceover.', ['captions:unclear','voiceover:out']],
  ['Final runtime 30 seconds. Final runtime 50 seconds.', ['runtime:unclear']],
  ['Build a one-page bakery website. Add a cake enquiry form. No online payments. No login. Budget ₹15,000.',
-   ['web:task','cake enquiry form:task','pay:out','auth:out','budget:fact:15,000']]
+   ['web:task','cake enquiry form:task','pay:out','auth:out','budget:fact:15,000']],
+ ['Edit a reel. Music and captions are optional.', ['captions:unclear','music:unclear']],
+ ['Ek reel edit karo. Music aur captions nahi chahiye.', ['captions:out','music:out']],
+ ['Footage meri taraf se. Final cut 45 sec.', ['footage:fact:Client','runtime:fact:45']],
+ ['Edit a video. Footage aapki taraf se. Captions aur music dono optional hain.', ['footage:fact:Editor','captions:unclear','music:unclear']],
+ ['Edit a reel. Client provides footage.', ['footage:fact:Client']],
+ ['Edit a video. Footage provided by the editor.', ['footage:fact:Editor']],
+ ['Edit a reel. Raw footage 20 mins. Final cut 30s.', ['sourceLength:fact:20 mins','runtime:fact:30s']],
+ ['Edit a reel. Keep it under 30 seconds.', ['runtime:fact:under 30 seconds']],
+ ['Edit a reel. Final runtime at least 15 seconds.', ['runtime:fact:at least 15 seconds']],
+ ['Edit a video. No more than 40 seconds.', ['runtime:fact:No more than 40 seconds']],
+ ['Edit a 30-second reel with music and optional captions.', ['music:task','captions:unclear']],
+ ['Edit a reel. I will supply the video clips. Captions and music not required.', ['footage:fact:Client','captions:out','music:out']]
 ];
 for(const [text,expected] of cases){
   const d=review(text);
