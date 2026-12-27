@@ -3,9 +3,16 @@
 **WEBNEX · CodeUnited India 2026 · Round 3 review branch**  
 Sai Prakash Behera · IIIT Bhubaneswar · Solo participant
 
-A freelancer can turn a client's message into a scope, check the source of each finding, ask questions and decide which changes to quote. [Open the public Round 3 app](https://briefready-round3.spbehera2007.chatgpt.site/). The [original Streamlit site](https://briefready-webnex.streamlit.app/) remains the Round 2 reference. There is no account, API key, model download or database.
+A freelancer can turn a client's message into a scope, check the source of each finding, ask questions and decide which changes to quote. [Open the public Round 3 app](https://briefready-webnex.onrender.com/). The [original Streamlit site](https://briefready-webnex.streamlit.app/) remains the Round 2 reference. There is no account, API key, model download or database.
 
 ## Published version
+
+The [participant task](https://briefready-webnex.onrender.com/trial/) is the only trial link participants need. The [observer log](https://briefready-webnex.onrender.com/observer/) contains the scoring key. Anyone with the observer URL can open a blank form. Records stay in that browser profile. Download results after each session, especially before closing a private window. A change of website address does not migrate saved data.
+
+On 27 December 2026, the Render app at revision a8f7b1c passed 120/120 built-in checks. The observer form and participant task opened without sign-in, and Open BriefReady led to the app. The app HTML matched the previously tested export byte for byte.
+
+For the static build, use a clean clone and run `python build_static.py` from the repository root, then `python -m http.server 8080 --bind 127.0.0.1 --directory public`. Visit [the static app](http://127.0.0.1:8080/), [participant task](http://127.0.0.1:8080/trial/) and [observer log](http://127.0.0.1:8080/observer/). The build regenerates the three HTML files in public/ and consumes the generated offline file. The hosted site uses the same build command and publish directory with automatic deployment off.
+
 
 The separate Round 3 site serves the HTML extracted from the same streamlit_app.py used in this branch. It runs entirely in the browser. The Python wrapper is available for local verification. The two websites use separate browser storage. Saved versions stay on the origin where you created them. The public build is deployed separately from GitHub, so a branch edit does not update it automatically.
 
@@ -83,6 +90,6 @@ python -c "from pathlib import Path; print(Path('BriefReady_Round_3.html').resol
 
 ## Ownership and next steps
 
-Sai Prakash Behera is the sole WEBNEX entrant and supplied the project direction, scope and Round 2 commitments. This branch continues the Round 2 Streamlit implementation at d0815a1. OpenAI ChatGPT/Codex provided substantial assistance with code, tests, debugging, documentation, trial materials and the draft report. Automated checks are separate from human evaluation.
+Sai Prakash Behera is the sole WEBNEX entrant and supplied the project direction, scope and Round 2 commitments. This branch continues the Round 2 Streamlit implementation at d0815a1. AI tools provided substantial assistance with code, tests, debugging, documentation, trial materials and the draft report. Automated checks are separate from human evaluation.
 
 Before submission, complete both human reviews, fix observed errors and repeat these checks on the selected release. After the event, prioritise the most frequent missed exclusion from the trial, expand language cases using consented anonymised examples, then test storage and downloads on physical phones and additional browsers. Measure progress with the same uncoached task and repeatable regression cases.
