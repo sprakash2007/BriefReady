@@ -1,4 +1,4 @@
-"""Run 12 workflows at 10 viewport widths. Each gets a fresh Chromium profile."""
+"""Run 16 workflows at 10 viewport widths. Each gets a fresh Chromium profile."""
 import argparse
 import concurrent.futures as cf
 import datetime as dt
@@ -24,6 +24,10 @@ CASES = {
     'answer': 'Build a bakery website. Add a cake enquiry form. No online payments.',
     'versions': 'Build a one-page bakery website. Add a cake enquiry form. No online payments. Budget ₹15,000.',
     'plain': 'Edit a video. Raw footage 5 minutes. Final cut 30 seconds. No captions.',
+    'hinglish45': 'Mujhe 45 sec ki reel chahiye, footage aap provide karna, captions nahi chahiye, music optional hai.',
+    'reversed': 'Edit a 45 sec reel from 15 mins of footage. No music.',
+    'photography': 'Shoot 25 product photos. We supply the products. Retouching optional. No video. Budget ₹7,500.',
+    'notes': 'Build a bakery website. No online payments. Budget ₹15,000.',
     'edge': 'Build a website. No login. <img src=x onerror=alert(1)>',
 }
 def digest(data):
@@ -47,6 +51,7 @@ def one(p, name, text, w, url, row):
     def save(label):
         click('#saveApproval')
         l('.versionField').fill(label)
+        l("#content select").select_option("approved")
         b('Save approved version').click()
     def scope():
         click('#scopeCheck')
@@ -115,6 +120,37 @@ def one(p, name, text, w, url, row):
         l('.answer').fill('Only send an enquiry. We will confirm by phone.')
         b('Save answer').click()
         assert l('.answerLabel').count() == 1
+    if name == 'notes':
+        click('#saveApproval')
+        l('.versionField').fill('Proposal')
+        l('#content textarea').fill('Internal notes are private to this browser.')
+        b('Save draft version').click()
+        click('#versions')
+        assert l('.saved .status').inner_text()=='Draft'
+        b('Mark approved').click()
+        assert l('.saved .status').inner_text()=='Approved'
+        click('#close')
+        click('#analyse')
+        l('#content textarea').fill('Add a gallery.')
+        b('Review changes').click()
+        b('Apply changes').click()
+        click('#saveApproval')
+        l('.versionField').fill('New photos')
+        b('Save draft version').click()
+        p.reload()
+        click('#versions')
+        assert l('.saved .status').all_inner_texts()==['Draft','Approved']
+        b('Compare versions').click()
+        assert l('#modal').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+        assert not l('#includeNote').is_checked()
+        assert 'Internal notes' not in download(b('Download change log (.md)')).decode()
+        l('#includeNote').check()
+        raw=download(b('Download change log (.md)'))
+        log=raw.decode()
+        assert 'Internal notes' in log and 'Proposal · Approved' in log and 'New photos · Draft' in log
+        assert 'Excluded · Online payments' in log and '15,000' in log and 'gallery' in log.lower()
+        row['change_log_sha256']=digest(raw)
+        click('#close')
     if name == 'versions':
         save('Enquiry')
         save(' enquiry ')
@@ -158,6 +194,17 @@ def one(p, name, text, w, url, row):
     expected = l('.preview').input_value()
     data = download(b('Download .' + fmt))
     assert expected == data.decode('utf8') and '[x]' in expected
+    if name == 'notes':
+        assert 'Internal notes' not in expected and 'gallery' in expected.lower()
+    if name == 'photography':
+        assert 'Shoot 25 product photos' in expected and '[x] Shoot' in expected and 'Video' in expected
+    if name == 'hinglish45':
+        assert '[x] Create a reel' in expected and 'Editor sources the footage' in expected
+        assert 'Final runtime · 45 sec' in expected and 'Captions' in expected
+        assert p.evaluate('''tasks().length===1 && state.items.some(i=>i.key==='captions'&&i.kind==='out') && questions().some(i=>i.key==='music')''')
+    if name == 'reversed':
+        assert '[x] Edit the reel' in expected and 'Source length · 15 mins' in expected
+        assert 'Final runtime · 45 sec' in expected and p.evaluate('tasks().length===1')
     if name == 'exclude':
         assert 'Login and social sign-in' in expected
     if name == 'answer':

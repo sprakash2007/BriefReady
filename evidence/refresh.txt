@@ -1,0 +1,5 @@
+PASS 20 corrected requests with immediate refresh at 320 px
+PASS 20 corrected requests with immediate refresh at 390 px
+PASS 20 corrected requests with immediate refresh at 768 px
+PASS 20 corrected requests with immediate refresh at 1024 px
+PASS 20 corrected requests with immediate refresh at 1366 px

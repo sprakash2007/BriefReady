@@ -1,0 +1,2 @@
+PASS 5 offline example journeys including refresh and text download at 360 px
+PASS 5 offline example journeys including refresh and text download at 1280 px

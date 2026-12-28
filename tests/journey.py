@@ -39,6 +39,7 @@ def journey(browser, width):
     def save(label):
         click("#saveApproval")
         loc(".versionField").fill(label)
+        loc("#content select").select_option("approved")
         btn("Save approved version").click()
 
     def reply(message):
@@ -67,7 +68,7 @@ def journey(browser, width):
     assert "Generate a brief" in loc("#content").inner_text()
     click("#close")
     click("#checks")
-    assert "120 of 120 passed" in loc("#content").inner_text()
+    assert "140 of 140 passed" in loc("#content").inner_text()
     click("#close")
     for invalid in ["", "  ", "!!!", "123", "a" * 5001]:
         loc("#request").fill(invalid)

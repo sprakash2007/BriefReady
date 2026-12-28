@@ -1,0 +1,1488 @@
+{
+  "build_sha256": "408bfbc1810f2a42b83af03258c8164774e0d7fcf992af47f9377ca80a0ef64e",
+  "started_utc": "2026-12-28T19:05:26.099902+00:00",
+  "source": "public/index.html via local HTTP",
+  "cases": {
+    "conflict": "Build an online store. Include online payments. No online payments. No login. Maybe gallery.",
+    "optional": "Make a website. No login or payments. Maybe gallery.",
+    "exclude": "Build a one-page bakery website. No login. No online payments. Budget ₹15,000.",
+    "reel": "30 sec ki reel chahiye, footage main bhejunga, captions optional hain",
+    "followup": "Ek reel chahiye. Raw footage main dunga. 30 sec ka banana. Captions optional hain.",
+    "runtime": "Mujhe ek reel chahiye, raw footage hum denge, final video 30 sec ka rakho, subtitles optional hain.",
+    "hindi": "30 सेकंड की रील चाहिए। फुटेज मैं भेजूंगा। कैप्शन वैकल्पिक हैं। म्यूजिक नहीं चाहिए।",
+    "conversion": "Edit a reel. 5 min footage ko 30 sec ki reel mein convert karna hai.",
+    "answer": "Build a bakery website. Add a cake enquiry form. No online payments.",
+    "versions": "Build a one-page bakery website. Add a cake enquiry form. No online payments. Budget ₹15,000.",
+    "plain": "Edit a video. Raw footage 5 minutes. Final cut 30 seconds. No captions.",
+    "hinglish45": "Mujhe 45 sec ki reel chahiye, footage aap provide karna, captions nahi chahiye, music optional hai.",
+    "reversed": "Edit a 45 sec reel from 15 mins of footage. No music.",
+    "photography": "Shoot 25 product photos. We supply the products. Retouching optional. No video. Budget ₹7,500.",
+    "notes": "Build a bakery website. No online payments. Budget ₹15,000.",
+    "edge": "Build a website. No login. <img src=x onerror=alert(1)>"
+  },
+  "finished_utc": "2026-12-28T19:06:23.728425+00:00",
+  "results": [
+    {
+      "case": "conflict",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "1e5a5f7fd8dad0d8d293ffd2107e75d0c459c7c846077e6b5f63c72dbf0ae003",
+      "seconds": 1.929
+    },
+    {
+      "case": "optional",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "71f8ea54baac206f602f3dbe8f5650580a9f7764665645116ba9a21c49fd17cc",
+      "seconds": 1.159
+    },
+    {
+      "case": "exclude",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "6804d9e726052b55eaafd752404e49b740ce2de997c47f0c318d63b0da5d1bcd",
+      "seconds": 1.458
+    },
+    {
+      "case": "reel",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "81ec5e4d779c1e837ffd74a1a65c4cdb4dd45cef1c8876b09ef5cd7490510e9e",
+      "seconds": 1.107
+    },
+    {
+      "case": "followup",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "d8e026d67083f55775f5f92aabe70ee23141385437b96ff98a069e9487880da0",
+      "seconds": 1.256
+    },
+    {
+      "case": "runtime",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "afdff7908c119b4aff053b565d03abfd7bbba601dc79ac0a8954d75aa9c8c5f2",
+      "seconds": 0.987
+    },
+    {
+      "case": "hindi",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "676111e927d3dba677d95109925e47a161d2ea415212ca06cf60e596b27ee6ef",
+      "seconds": 1.15
+    },
+    {
+      "case": "conversion",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "60f5aaffc32cb6d0f39fd74ed7c33e0d4050204903885a55384c404938b1ba84",
+      "seconds": 0.886
+    },
+    {
+      "case": "answer",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "7905e3f28f5b852be155a6024774c58c90e4f8ba78f39f8ddc8cf3dbf0d708ea",
+      "seconds": 1.127
+    },
+    {
+      "case": "versions",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "bf512efacaaca996c287062a7217cc365b6f102e520c1e7259884d3f58134ef6",
+      "format": "txt",
+      "export_sha256": "bb4f2409cfd4e51bfdef208c08c631dc07663a170eb171ec920ffd9d08aee3fb",
+      "seconds": 2.175
+    },
+    {
+      "case": "plain",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "7046ffe05c154642e5e9950e77512f28e79ca5a73824d39fd5c2cffd3273ebdf",
+      "seconds": 0.905
+    },
+    {
+      "case": "hinglish45",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "f93c689710bf7197fbc95d4469d2bc760c8352563b399ace646e5fe8ef97d8b3",
+      "seconds": 0.946
+    },
+    {
+      "case": "reversed",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "1766a69a2ce7bfd2ed4e362b84a0465d848bcf5ceefadec929fa23d997e9b4ea",
+      "seconds": 0.811
+    },
+    {
+      "case": "photography",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "33390e88225f13054988c05f18d0b2bbc33a10042ec934ba9bac767455ed05f6",
+      "seconds": 0.889
+    },
+    {
+      "case": "notes",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "1ab39e190f93d76b4e104a3164218a992c90ad4c4e5bbd7d8909e78e915dc6a0",
+      "format": "txt",
+      "export_sha256": "e514ff70e579e33782a46e888ac7662665895e762669ea5cac1e6009f4e1c7fa",
+      "seconds": 2.193
+    },
+    {
+      "case": "edge",
+      "width": 320,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "84760b15a53fd84a858fa186d0b0ddd244e52c8651146d91f56201d722c860a5",
+      "seconds": 1.522
+    },
+    {
+      "case": "conflict",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "d1f4c8767ca609c40183a40e3e293f2c80d03dfeee6adcc4f669efab2a53558e",
+      "seconds": 1.918
+    },
+    {
+      "case": "optional",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "f53c54dd396508b1df63b743ae9b237db59da68c1b5fe3e0b91bc75de2522bae",
+      "seconds": 1.34
+    },
+    {
+      "case": "exclude",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "0ed3842b46b50a5496c221613461256519323c51d714afc437356f1794cbd501",
+      "seconds": 1.441
+    },
+    {
+      "case": "reel",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "545a124a796890fd041ff2269fe6909171dbf6803123a737d8060eb10885b1bd",
+      "seconds": 1.128
+    },
+    {
+      "case": "followup",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "3c0d4a062b1b0f8e4fa0b0644a1e87bfaeba8b5105fdd0c5f60e08969321f840",
+      "seconds": 1.247
+    },
+    {
+      "case": "runtime",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "7d206d86a38b7816f626defa85cb87e4fa25f3b760b9c2c44e2d6967512b0107",
+      "seconds": 1.049
+    },
+    {
+      "case": "hindi",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "005e6a72c0e531beb5c634759d6933f0afce5621648e3418e4ac0b1fab1b649e",
+      "seconds": 1.134
+    },
+    {
+      "case": "conversion",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "c4ec164ffaadc1f1487c9777844a897afcf3d9533b1b920b655c0d15280c3d40",
+      "seconds": 0.894
+    },
+    {
+      "case": "answer",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "5d39e21cdbec66f44a6720cd1faa7fad994689e5997cf70b1a398cfa7aa61674",
+      "seconds": 1.311
+    },
+    {
+      "case": "versions",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "149d41f93131a469436c30541c728661d92e1b749c8c35a1b7145b96e3a0eca0",
+      "format": "md",
+      "export_sha256": "e69288ff1526c4d8fb74cd63fe6148c67d88984d16370722a3cdd7d8f9ed64c8",
+      "seconds": 2.36
+    },
+    {
+      "case": "plain",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "19519f3de95af736d806c80b301ddbe793da367d01173e889fc46f8a79731437",
+      "seconds": 0.926
+    },
+    {
+      "case": "hinglish45",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "4dc7ca7ed0d0d2b6e5bfa787a4753375bf54baee7d57dc4b86aea2f49df9b40d",
+      "seconds": 1.019
+    },
+    {
+      "case": "reversed",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "84b5a41185a29ef50848b3459e29e82f3d189ea1b01d942e9a26bf297e6ba2a4",
+      "seconds": 0.976
+    },
+    {
+      "case": "photography",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "2b8b0983b301dc7a9e8f1cea7e225c970ead60b9ae6ed1febea6aa3ffd565634",
+      "seconds": 1.086
+    },
+    {
+      "case": "notes",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "759aa927ea335ed98b9900c49c154b0ae104da1c74c0ed20e73683236b1947c8",
+      "format": "md",
+      "export_sha256": "80efb344f822f17a985fb82afb9965ea89d4b08e05614ab1fc0b28fb743f16f3",
+      "seconds": 2.218
+    },
+    {
+      "case": "edge",
+      "width": 360,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "fbfe996323400835a3a7b47f04740d50726c2b60dd09827d1af853977c6a86df",
+      "seconds": 1.876
+    },
+    {
+      "case": "conflict",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "1e5a5f7fd8dad0d8d293ffd2107e75d0c459c7c846077e6b5f63c72dbf0ae003",
+      "seconds": 1.895
+    },
+    {
+      "case": "optional",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "71f8ea54baac206f602f3dbe8f5650580a9f7764665645116ba9a21c49fd17cc",
+      "seconds": 1.044
+    },
+    {
+      "case": "exclude",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "6804d9e726052b55eaafd752404e49b740ce2de997c47f0c318d63b0da5d1bcd",
+      "seconds": 1.317
+    },
+    {
+      "case": "reel",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "81ec5e4d779c1e837ffd74a1a65c4cdb4dd45cef1c8876b09ef5cd7490510e9e",
+      "seconds": 1.309
+    },
+    {
+      "case": "followup",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "d8e026d67083f55775f5f92aabe70ee23141385437b96ff98a069e9487880da0",
+      "seconds": 1.263
+    },
+    {
+      "case": "runtime",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "afdff7908c119b4aff053b565d03abfd7bbba601dc79ac0a8954d75aa9c8c5f2",
+      "seconds": 0.969
+    },
+    {
+      "case": "hindi",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "676111e927d3dba677d95109925e47a161d2ea415212ca06cf60e596b27ee6ef",
+      "seconds": 1.26
+    },
+    {
+      "case": "conversion",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "60f5aaffc32cb6d0f39fd74ed7c33e0d4050204903885a55384c404938b1ba84",
+      "seconds": 0.848
+    },
+    {
+      "case": "answer",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "7905e3f28f5b852be155a6024774c58c90e4f8ba78f39f8ddc8cf3dbf0d708ea",
+      "seconds": 1.176
+    },
+    {
+      "case": "versions",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "25b4b09bbfeb2e3a7839f0ae8cba9df9dc6047feea3d326ce7c30070c5aa9bf2",
+      "format": "txt",
+      "export_sha256": "bb4f2409cfd4e51bfdef208c08c631dc07663a170eb171ec920ffd9d08aee3fb",
+      "seconds": 2.32
+    },
+    {
+      "case": "plain",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "7046ffe05c154642e5e9950e77512f28e79ca5a73824d39fd5c2cffd3273ebdf",
+      "seconds": 0.882
+    },
+    {
+      "case": "hinglish45",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "f93c689710bf7197fbc95d4469d2bc760c8352563b399ace646e5fe8ef97d8b3",
+      "seconds": 0.898
+    },
+    {
+      "case": "reversed",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "1766a69a2ce7bfd2ed4e362b84a0465d848bcf5ceefadec929fa23d997e9b4ea",
+      "seconds": 0.865
+    },
+    {
+      "case": "photography",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "33390e88225f13054988c05f18d0b2bbc33a10042ec934ba9bac767455ed05f6",
+      "seconds": 1.046
+    },
+    {
+      "case": "notes",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "090824c665439d3088aa746e9389dfbaa3369997228c8ce32538d99616fce3d1",
+      "format": "txt",
+      "export_sha256": "e514ff70e579e33782a46e888ac7662665895e762669ea5cac1e6009f4e1c7fa",
+      "seconds": 2.258
+    },
+    {
+      "case": "edge",
+      "width": 375,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "84760b15a53fd84a858fa186d0b0ddd244e52c8651146d91f56201d722c860a5",
+      "seconds": 1.464
+    },
+    {
+      "case": "conflict",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "d1f4c8767ca609c40183a40e3e293f2c80d03dfeee6adcc4f669efab2a53558e",
+      "seconds": 1.943
+    },
+    {
+      "case": "optional",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "f53c54dd396508b1df63b743ae9b237db59da68c1b5fe3e0b91bc75de2522bae",
+      "seconds": 1.118
+    },
+    {
+      "case": "exclude",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "0ed3842b46b50a5496c221613461256519323c51d714afc437356f1794cbd501",
+      "seconds": 1.526
+    },
+    {
+      "case": "reel",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "545a124a796890fd041ff2269fe6909171dbf6803123a737d8060eb10885b1bd",
+      "seconds": 1.279
+    },
+    {
+      "case": "followup",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "3c0d4a062b1b0f8e4fa0b0644a1e87bfaeba8b5105fdd0c5f60e08969321f840",
+      "seconds": 1.227
+    },
+    {
+      "case": "runtime",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "7d206d86a38b7816f626defa85cb87e4fa25f3b760b9c2c44e2d6967512b0107",
+      "seconds": 1.112
+    },
+    {
+      "case": "hindi",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "005e6a72c0e531beb5c634759d6933f0afce5621648e3418e4ac0b1fab1b649e",
+      "seconds": 1.141
+    },
+    {
+      "case": "conversion",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "c4ec164ffaadc1f1487c9777844a897afcf3d9533b1b920b655c0d15280c3d40",
+      "seconds": 0.929
+    },
+    {
+      "case": "answer",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "5d39e21cdbec66f44a6720cd1faa7fad994689e5997cf70b1a398cfa7aa61674",
+      "seconds": 1.3
+    },
+    {
+      "case": "versions",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "b9e06a010d4d4f0a4f2cc2ec30f1dd55dc6327ac758cd98d8d1044feefa12efa",
+      "format": "md",
+      "export_sha256": "e69288ff1526c4d8fb74cd63fe6148c67d88984d16370722a3cdd7d8f9ed64c8",
+      "seconds": 2.335
+    },
+    {
+      "case": "plain",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "19519f3de95af736d806c80b301ddbe793da367d01173e889fc46f8a79731437",
+      "seconds": 1.09
+    },
+    {
+      "case": "hinglish45",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "4dc7ca7ed0d0d2b6e5bfa787a4753375bf54baee7d57dc4b86aea2f49df9b40d",
+      "seconds": 1.038
+    },
+    {
+      "case": "reversed",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "84b5a41185a29ef50848b3459e29e82f3d189ea1b01d942e9a26bf297e6ba2a4",
+      "seconds": 1.126
+    },
+    {
+      "case": "photography",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "2b8b0983b301dc7a9e8f1cea7e225c970ead60b9ae6ed1febea6aa3ffd565634",
+      "seconds": 0.967
+    },
+    {
+      "case": "notes",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "b1955c85eb81caa0d2da5ca4f87c930c902fbeb4a7b69efb1137887980ec565d",
+      "format": "md",
+      "export_sha256": "80efb344f822f17a985fb82afb9965ea89d4b08e05614ab1fc0b28fb743f16f3",
+      "seconds": 2.296
+    },
+    {
+      "case": "edge",
+      "width": 390,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "fbfe996323400835a3a7b47f04740d50726c2b60dd09827d1af853977c6a86df",
+      "seconds": 1.844
+    },
+    {
+      "case": "conflict",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "1e5a5f7fd8dad0d8d293ffd2107e75d0c459c7c846077e6b5f63c72dbf0ae003",
+      "seconds": 1.894
+    },
+    {
+      "case": "optional",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "71f8ea54baac206f602f3dbe8f5650580a9f7764665645116ba9a21c49fd17cc",
+      "seconds": 1.131
+    },
+    {
+      "case": "exclude",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "6804d9e726052b55eaafd752404e49b740ce2de997c47f0c318d63b0da5d1bcd",
+      "seconds": 1.331
+    },
+    {
+      "case": "reel",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "81ec5e4d779c1e837ffd74a1a65c4cdb4dd45cef1c8876b09ef5cd7490510e9e",
+      "seconds": 1.006
+    },
+    {
+      "case": "followup",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "d8e026d67083f55775f5f92aabe70ee23141385437b96ff98a069e9487880da0",
+      "seconds": 1.252
+    },
+    {
+      "case": "runtime",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "afdff7908c119b4aff053b565d03abfd7bbba601dc79ac0a8954d75aa9c8c5f2",
+      "seconds": 1.234
+    },
+    {
+      "case": "hindi",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "676111e927d3dba677d95109925e47a161d2ea415212ca06cf60e596b27ee6ef",
+      "seconds": 1.17
+    },
+    {
+      "case": "conversion",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "60f5aaffc32cb6d0f39fd74ed7c33e0d4050204903885a55384c404938b1ba84",
+      "seconds": 1.275
+    },
+    {
+      "case": "answer",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "7905e3f28f5b852be155a6024774c58c90e4f8ba78f39f8ddc8cf3dbf0d708ea",
+      "seconds": 1.437
+    },
+    {
+      "case": "versions",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "e578a0261620217e4766d08cfee2d096f96b3ae499c945d59f5eb50e8e519e21",
+      "format": "txt",
+      "export_sha256": "bb4f2409cfd4e51bfdef208c08c631dc07663a170eb171ec920ffd9d08aee3fb",
+      "seconds": 2.224
+    },
+    {
+      "case": "plain",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "7046ffe05c154642e5e9950e77512f28e79ca5a73824d39fd5c2cffd3273ebdf",
+      "seconds": 0.982
+    },
+    {
+      "case": "hinglish45",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "f93c689710bf7197fbc95d4469d2bc760c8352563b399ace646e5fe8ef97d8b3",
+      "seconds": 0.893
+    },
+    {
+      "case": "reversed",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "1766a69a2ce7bfd2ed4e362b84a0465d848bcf5ceefadec929fa23d997e9b4ea",
+      "seconds": 1.054
+    },
+    {
+      "case": "photography",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "33390e88225f13054988c05f18d0b2bbc33a10042ec934ba9bac767455ed05f6",
+      "seconds": 0.762
+    },
+    {
+      "case": "notes",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "8ff7739516877b90a1c6d61e5c1af01f13acd276d3b89b4d8d59c22c50528eb9",
+      "format": "txt",
+      "export_sha256": "e514ff70e579e33782a46e888ac7662665895e762669ea5cac1e6009f4e1c7fa",
+      "seconds": 1.855
+    },
+    {
+      "case": "edge",
+      "width": 430,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "84760b15a53fd84a858fa186d0b0ddd244e52c8651146d91f56201d722c860a5",
+      "seconds": 1.034
+    },
+    {
+      "case": "conflict",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "d1f4c8767ca609c40183a40e3e293f2c80d03dfeee6adcc4f669efab2a53558e",
+      "seconds": 1.442
+    },
+    {
+      "case": "optional",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "f53c54dd396508b1df63b743ae9b237db59da68c1b5fe3e0b91bc75de2522bae",
+      "seconds": 1.172
+    },
+    {
+      "case": "exclude",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "0ed3842b46b50a5496c221613461256519323c51d714afc437356f1794cbd501",
+      "seconds": 1.257
+    },
+    {
+      "case": "reel",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "545a124a796890fd041ff2269fe6909171dbf6803123a737d8060eb10885b1bd",
+      "seconds": 1.196
+    },
+    {
+      "case": "followup",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "3c0d4a062b1b0f8e4fa0b0644a1e87bfaeba8b5105fdd0c5f60e08969321f840",
+      "seconds": 1.262
+    },
+    {
+      "case": "runtime",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "7d206d86a38b7816f626defa85cb87e4fa25f3b760b9c2c44e2d6967512b0107",
+      "seconds": 1.231
+    },
+    {
+      "case": "hindi",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "005e6a72c0e531beb5c634759d6933f0afce5621648e3418e4ac0b1fab1b649e",
+      "seconds": 1.319
+    },
+    {
+      "case": "conversion",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "c4ec164ffaadc1f1487c9777844a897afcf3d9533b1b920b655c0d15280c3d40",
+      "seconds": 1.103
+    },
+    {
+      "case": "answer",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "5d39e21cdbec66f44a6720cd1faa7fad994689e5997cf70b1a398cfa7aa61674",
+      "seconds": 1.375
+    },
+    {
+      "case": "versions",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "6c1e5a15d3902eb68a3e8348aebcf6154dfeadb5344dbc7f842bce8e871933a0",
+      "format": "md",
+      "export_sha256": "e69288ff1526c4d8fb74cd63fe6148c67d88984d16370722a3cdd7d8f9ed64c8",
+      "seconds": 2.532
+    },
+    {
+      "case": "plain",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "19519f3de95af736d806c80b301ddbe793da367d01173e889fc46f8a79731437",
+      "seconds": 0.786
+    },
+    {
+      "case": "hinglish45",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "4dc7ca7ed0d0d2b6e5bfa787a4753375bf54baee7d57dc4b86aea2f49df9b40d",
+      "seconds": 1.062
+    },
+    {
+      "case": "reversed",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "84b5a41185a29ef50848b3459e29e82f3d189ea1b01d942e9a26bf297e6ba2a4",
+      "seconds": 0.742
+    },
+    {
+      "case": "photography",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "2b8b0983b301dc7a9e8f1cea7e225c970ead60b9ae6ed1febea6aa3ffd565634",
+      "seconds": 0.75
+    },
+    {
+      "case": "notes",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "5aa6981ccb43d6fba4a534c1ac71ee2719da7592149597fdfb0043b3e6788581",
+      "format": "md",
+      "export_sha256": "80efb344f822f17a985fb82afb9965ea89d4b08e05614ab1fc0b28fb743f16f3",
+      "seconds": 1.893
+    },
+    {
+      "case": "edge",
+      "width": 600,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "fbfe996323400835a3a7b47f04740d50726c2b60dd09827d1af853977c6a86df",
+      "seconds": 1.148
+    },
+    {
+      "case": "conflict",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "1e5a5f7fd8dad0d8d293ffd2107e75d0c459c7c846077e6b5f63c72dbf0ae003",
+      "seconds": 1.619
+    },
+    {
+      "case": "optional",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "71f8ea54baac206f602f3dbe8f5650580a9f7764665645116ba9a21c49fd17cc",
+      "seconds": 1.044
+    },
+    {
+      "case": "exclude",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "6804d9e726052b55eaafd752404e49b740ce2de997c47f0c318d63b0da5d1bcd",
+      "seconds": 1.274
+    },
+    {
+      "case": "reel",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "81ec5e4d779c1e837ffd74a1a65c4cdb4dd45cef1c8876b09ef5cd7490510e9e",
+      "seconds": 1.16
+    },
+    {
+      "case": "followup",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "d8e026d67083f55775f5f92aabe70ee23141385437b96ff98a069e9487880da0",
+      "seconds": 1.27
+    },
+    {
+      "case": "runtime",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "afdff7908c119b4aff053b565d03abfd7bbba601dc79ac0a8954d75aa9c8c5f2",
+      "seconds": 1.046
+    },
+    {
+      "case": "hindi",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "676111e927d3dba677d95109925e47a161d2ea415212ca06cf60e596b27ee6ef",
+      "seconds": 1.252
+    },
+    {
+      "case": "conversion",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "60f5aaffc32cb6d0f39fd74ed7c33e0d4050204903885a55384c404938b1ba84",
+      "seconds": 1.07
+    },
+    {
+      "case": "answer",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "7905e3f28f5b852be155a6024774c58c90e4f8ba78f39f8ddc8cf3dbf0d708ea",
+      "seconds": 1.309
+    },
+    {
+      "case": "versions",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "55145ebb7a07a5c0e74780f16f66b9966dc1d7f639d654514b732322681a304a",
+      "format": "txt",
+      "export_sha256": "bb4f2409cfd4e51bfdef208c08c631dc07663a170eb171ec920ffd9d08aee3fb",
+      "seconds": 2.233
+    },
+    {
+      "case": "plain",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "7046ffe05c154642e5e9950e77512f28e79ca5a73824d39fd5c2cffd3273ebdf",
+      "seconds": 0.766
+    },
+    {
+      "case": "hinglish45",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "f93c689710bf7197fbc95d4469d2bc760c8352563b399ace646e5fe8ef97d8b3",
+      "seconds": 0.963
+    },
+    {
+      "case": "reversed",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "1766a69a2ce7bfd2ed4e362b84a0465d848bcf5ceefadec929fa23d997e9b4ea",
+      "seconds": 0.822
+    },
+    {
+      "case": "photography",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "33390e88225f13054988c05f18d0b2bbc33a10042ec934ba9bac767455ed05f6",
+      "seconds": 0.733
+    },
+    {
+      "case": "notes",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "7998ae064a09ea2d168425c00af2ff3f489036c41d68797254c7bd2acae09afc",
+      "format": "txt",
+      "export_sha256": "e514ff70e579e33782a46e888ac7662665895e762669ea5cac1e6009f4e1c7fa",
+      "seconds": 1.757
+    },
+    {
+      "case": "edge",
+      "width": 768,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "84760b15a53fd84a858fa186d0b0ddd244e52c8651146d91f56201d722c860a5",
+      "seconds": 0.987
+    },
+    {
+      "case": "conflict",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "d1f4c8767ca609c40183a40e3e293f2c80d03dfeee6adcc4f669efab2a53558e",
+      "seconds": 1.884
+    },
+    {
+      "case": "optional",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "f53c54dd396508b1df63b743ae9b237db59da68c1b5fe3e0b91bc75de2522bae",
+      "seconds": 1.127
+    },
+    {
+      "case": "exclude",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "0ed3842b46b50a5496c221613461256519323c51d714afc437356f1794cbd501",
+      "seconds": 1.515
+    },
+    {
+      "case": "reel",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "545a124a796890fd041ff2269fe6909171dbf6803123a737d8060eb10885b1bd",
+      "seconds": 1.334
+    },
+    {
+      "case": "followup",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "3c0d4a062b1b0f8e4fa0b0644a1e87bfaeba8b5105fdd0c5f60e08969321f840",
+      "seconds": 1.097
+    },
+    {
+      "case": "runtime",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "7d206d86a38b7816f626defa85cb87e4fa25f3b760b9c2c44e2d6967512b0107",
+      "seconds": 1.322
+    },
+    {
+      "case": "hindi",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "005e6a72c0e531beb5c634759d6933f0afce5621648e3418e4ac0b1fab1b649e",
+      "seconds": 1.36
+    },
+    {
+      "case": "conversion",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "c4ec164ffaadc1f1487c9777844a897afcf3d9533b1b920b655c0d15280c3d40",
+      "seconds": 1.004
+    },
+    {
+      "case": "answer",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "5d39e21cdbec66f44a6720cd1faa7fad994689e5997cf70b1a398cfa7aa61674",
+      "seconds": 0.989
+    },
+    {
+      "case": "versions",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "96ad410c1c775fd165c7e7149b1229499094a1527aedf955f3410752600d3028",
+      "format": "md",
+      "export_sha256": "e69288ff1526c4d8fb74cd63fe6148c67d88984d16370722a3cdd7d8f9ed64c8",
+      "seconds": 2.407
+    },
+    {
+      "case": "plain",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "19519f3de95af736d806c80b301ddbe793da367d01173e889fc46f8a79731437",
+      "seconds": 1.022
+    },
+    {
+      "case": "hinglish45",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "4dc7ca7ed0d0d2b6e5bfa787a4753375bf54baee7d57dc4b86aea2f49df9b40d",
+      "seconds": 0.736
+    },
+    {
+      "case": "reversed",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "84b5a41185a29ef50848b3459e29e82f3d189ea1b01d942e9a26bf297e6ba2a4",
+      "seconds": 0.662
+    },
+    {
+      "case": "photography",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "2b8b0983b301dc7a9e8f1cea7e225c970ead60b9ae6ed1febea6aa3ffd565634",
+      "seconds": 0.964
+    },
+    {
+      "case": "notes",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "ada6472b514619064991bfd68fa0a6b2faf1f8137100d1602a3d29bc95e0a057",
+      "format": "md",
+      "export_sha256": "80efb344f822f17a985fb82afb9965ea89d4b08e05614ab1fc0b28fb743f16f3",
+      "seconds": 1.581
+    },
+    {
+      "case": "edge",
+      "width": 900,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "fbfe996323400835a3a7b47f04740d50726c2b60dd09827d1af853977c6a86df",
+      "seconds": 1.157
+    },
+    {
+      "case": "conflict",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "1e5a5f7fd8dad0d8d293ffd2107e75d0c459c7c846077e6b5f63c72dbf0ae003",
+      "seconds": 1.242
+    },
+    {
+      "case": "optional",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "71f8ea54baac206f602f3dbe8f5650580a9f7764665645116ba9a21c49fd17cc",
+      "seconds": 0.641
+    },
+    {
+      "case": "exclude",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "6804d9e726052b55eaafd752404e49b740ce2de997c47f0c318d63b0da5d1bcd",
+      "seconds": 0.674
+    },
+    {
+      "case": "reel",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "81ec5e4d779c1e837ffd74a1a65c4cdb4dd45cef1c8876b09ef5cd7490510e9e",
+      "seconds": 0.8
+    },
+    {
+      "case": "followup",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "d8e026d67083f55775f5f92aabe70ee23141385437b96ff98a069e9487880da0",
+      "seconds": 0.551
+    },
+    {
+      "case": "runtime",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "afdff7908c119b4aff053b565d03abfd7bbba601dc79ac0a8954d75aa9c8c5f2",
+      "seconds": 0.566
+    },
+    {
+      "case": "hindi",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "676111e927d3dba677d95109925e47a161d2ea415212ca06cf60e596b27ee6ef",
+      "seconds": 0.553
+    },
+    {
+      "case": "conversion",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "60f5aaffc32cb6d0f39fd74ed7c33e0d4050204903885a55384c404938b1ba84",
+      "seconds": 0.845
+    },
+    {
+      "case": "answer",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "7905e3f28f5b852be155a6024774c58c90e4f8ba78f39f8ddc8cf3dbf0d708ea",
+      "seconds": 0.722
+    },
+    {
+      "case": "versions",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "7cbbff2279ad51fc7993bc694f777b14bee3e817e41cb0bf14d65b978a9cc13b",
+      "format": "txt",
+      "export_sha256": "bb4f2409cfd4e51bfdef208c08c631dc07663a170eb171ec920ffd9d08aee3fb",
+      "seconds": 1.896
+    },
+    {
+      "case": "plain",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "7046ffe05c154642e5e9950e77512f28e79ca5a73824d39fd5c2cffd3273ebdf",
+      "seconds": 0.63
+    },
+    {
+      "case": "hinglish45",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "f93c689710bf7197fbc95d4469d2bc760c8352563b399ace646e5fe8ef97d8b3",
+      "seconds": 0.621
+    },
+    {
+      "case": "reversed",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "1766a69a2ce7bfd2ed4e362b84a0465d848bcf5ceefadec929fa23d997e9b4ea",
+      "seconds": 0.819
+    },
+    {
+      "case": "photography",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "33390e88225f13054988c05f18d0b2bbc33a10042ec934ba9bac767455ed05f6",
+      "seconds": 0.63
+    },
+    {
+      "case": "notes",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "06d15e8d0bf1feaab19c7b048ff61e5e75ed72f6adcea0b3934592877f228f2a",
+      "format": "txt",
+      "export_sha256": "e514ff70e579e33782a46e888ac7662665895e762669ea5cac1e6009f4e1c7fa",
+      "seconds": 1.491
+    },
+    {
+      "case": "edge",
+      "width": 1024,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "txt",
+      "export_sha256": "84760b15a53fd84a858fa186d0b0ddd244e52c8651146d91f56201d722c860a5",
+      "seconds": 0.999
+    },
+    {
+      "case": "conflict",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "d1f4c8767ca609c40183a40e3e293f2c80d03dfeee6adcc4f669efab2a53558e",
+      "seconds": 1.043
+    },
+    {
+      "case": "optional",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "f53c54dd396508b1df63b743ae9b237db59da68c1b5fe3e0b91bc75de2522bae",
+      "seconds": 0.632
+    },
+    {
+      "case": "exclude",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "0ed3842b46b50a5496c221613461256519323c51d714afc437356f1794cbd501",
+      "seconds": 1.009
+    },
+    {
+      "case": "reel",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "545a124a796890fd041ff2269fe6909171dbf6803123a737d8060eb10885b1bd",
+      "seconds": 0.633
+    },
+    {
+      "case": "followup",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "3c0d4a062b1b0f8e4fa0b0644a1e87bfaeba8b5105fdd0c5f60e08969321f840",
+      "seconds": 0.557
+    },
+    {
+      "case": "runtime",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "7d206d86a38b7816f626defa85cb87e4fa25f3b760b9c2c44e2d6967512b0107",
+      "seconds": 0.564
+    },
+    {
+      "case": "hindi",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "005e6a72c0e531beb5c634759d6933f0afce5621648e3418e4ac0b1fab1b649e",
+      "seconds": 0.866
+    },
+    {
+      "case": "conversion",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "c4ec164ffaadc1f1487c9777844a897afcf3d9533b1b920b655c0d15280c3d40",
+      "seconds": 0.558
+    },
+    {
+      "case": "answer",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "5d39e21cdbec66f44a6720cd1faa7fad994689e5997cf70b1a398cfa7aa61674",
+      "seconds": 0.851
+    },
+    {
+      "case": "versions",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "4aecaef19b516b836b0c43f0599307afeb1e64fbf0e19fd1326f2f3ea17fdcfd",
+      "format": "md",
+      "export_sha256": "e69288ff1526c4d8fb74cd63fe6148c67d88984d16370722a3cdd7d8f9ed64c8",
+      "seconds": 2.025
+    },
+    {
+      "case": "plain",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "19519f3de95af736d806c80b301ddbe793da367d01173e889fc46f8a79731437",
+      "seconds": 0.679
+    },
+    {
+      "case": "hinglish45",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "4dc7ca7ed0d0d2b6e5bfa787a4753375bf54baee7d57dc4b86aea2f49df9b40d",
+      "seconds": 0.883
+    },
+    {
+      "case": "reversed",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "84b5a41185a29ef50848b3459e29e82f3d189ea1b01d942e9a26bf297e6ba2a4",
+      "seconds": 0.675
+    },
+    {
+      "case": "photography",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "2b8b0983b301dc7a9e8f1cea7e225c970ead60b9ae6ed1febea6aa3ffd565634",
+      "seconds": 0.601
+    },
+    {
+      "case": "notes",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "change_log_sha256": "9a57af70b604614f6976de60faf013469f13f428feb8c79c24f052247cc9e45d",
+      "format": "md",
+      "export_sha256": "80efb344f822f17a985fb82afb9965ea89d4b08e05614ab1fc0b28fb743f16f3",
+      "seconds": 1.606
+    },
+    {
+      "case": "edge",
+      "width": 1366,
+      "browser": "158.0.8127.0",
+      "status": "PASS",
+      "format": "md",
+      "export_sha256": "fbfe996323400835a3a7b47f04740d50726c2b60dd09827d1af853977c6a86df",
+      "seconds": 0.879
+    }
+  ],
+  "passed": 160,
+  "total": 160
+}
