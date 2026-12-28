@@ -1,6 +1,8 @@
 """Exercise the actual Streamlit iframe against an isolated browser profile."""
 import os
 from pathlib import Path
+from contextlib import nullcontext
+from local_site import serve
 from playwright.sync_api import sync_playwright
 
 URL = os.getenv("BRIEFREADY_URL", "http://127.0.0.1:8501")
@@ -75,7 +77,7 @@ def journey(browser, width):
     loc("#request").fill(REQUEST)
     page.reload()
     loc("#request").wait_for()
-    assert loc("#request").input_value() == REQUEST
+    assert loc("#request").input_value() == REQUEST, js("[input.value.length, input.value.slice(0,60), sessionStorage.getItem(draftKey)?.slice(0,140)]")
     generate()
     assert js("tasks().length===2 && state.items.filter(i=>i.kind==='out').length===2")
     save("  ")
@@ -179,7 +181,9 @@ def journey(browser, width):
 
 
 if __name__ == "__main__":
-    with sync_playwright() as pw:
+    local = os.getenv('BRIEFREADY_STATIC') and not os.getenv('BRIEFREADY_URL')
+    with (serve() if local else nullcontext(URL)) as address, sync_playwright() as pw:
+        URL = address
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
         print("Chromium", browser.version)
         for width in map(int, os.getenv("WIDTHS", "1280,1024,768,430,390,320").split(",")):

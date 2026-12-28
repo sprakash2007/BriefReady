@@ -1,101 +1,107 @@
 # BriefReady
 
-**WEBNEX · CodeUnited India 2026 · Round 3 review branch**  
-Sai Prakash Behera · IIIT Bhubaneswar · Solo participant
+[Open BriefReady](https://briefready-webnex.onrender.com/) · [Round 3 source](https://github.com/sprakash2007/BriefReady/tree/round-3) · [Round 2 reference](https://briefready-webnex.streamlit.app/)
 
-A freelancer can turn a client's message into a scope, check the source of each finding, ask questions and decide which changes to quote. [Open the public Round 3 app](https://briefready-webnex.onrender.com/). The [original Streamlit site](https://briefready-webnex.streamlit.app/) remains the Round 2 reference. There is no account, API key, model download or database.
+**WEBNEX · CodeUnited India 2026 · Round 3**  
+Sai Prakash Behera · IIIT Bhubaneswar · Solo entrant
 
-## Published version
+A message like “Maybe add a gallery” can become unpaid work if a draft treats it as agreed. BriefReady turns the message into an editable brief, keeps the source behind each decision and separates questions from work to quote. It opens directly with no account, installation, API key or paid service.
 
-Give two bilingual readers the [independent language review](https://briefready-webnex.onrender.com/review/) after the bakery trial. They enter their own interpretations first, compare them to the app and download their anonymous review. Keep both returned files private. No review is uploaded automatically.
+## Try the three Round 2 commitments
 
-The [participant task](https://briefready-webnex.onrender.com/trial/) is the only trial link participants need. The [observer log](https://briefready-webnex.onrender.com/observer/) contains the scoring key. Anyone with the observer URL can open a blank form. Records stay in that browser profile. Download results after each session, especially before closing a private window. A change of website address does not migrate saved data.
+### 1. Check scope before quoting
 
-On 27 December 2026, the Render app at revision a8f7b1c passed 120/120 built-in checks. The observer form and participant task opened without sign-in, and Open BriefReady led to the app. The app HTML matched the previously tested export byte for byte.
+> Build an online store. Include online payments. No online payments. No login. Maybe gallery.
 
-For the static build, use a clean clone and run `python build_static.py` from the repository root, then `python -m http.server 8080 --bind 127.0.0.1 --directory public`. Visit [the static app](http://127.0.0.1:8080/), [participant task](http://127.0.0.1:8080/trial/) [observer log](http://127.0.0.1:8080/observer/) and [language review](http://127.0.0.1:8080/review/). The build regenerates the four HTML files in public/ and consumes the generated offline file. The hosted site uses the same build command and publish directory with automatic deployment off.
+Choose **Generate brief → Check scope**. One payment conflict, an optional gallery and a login exclusion appear together. Open the “No online payments” decision. Check the highlighted original clause and choose the exclusion if that reflects the client's intent. Otherwise leave the conflict open and ask the client. Undo restores the conflict. The check is advisory and export stays available.
 
+### 2. Review mixed Hindi-English video requests
 
-The separate Round 3 site serves the HTML extracted from the same streamlit_app.py used in this branch. It runs entirely in the browser. The Python wrapper is available for local verification. The two websites use separate browser storage. Saved versions stay on the origin where you created them. The public build is deployed separately from GitHub, so a branch edit does not update it automatically.
+> 30 sec ki reel chahiye, footage main bhejunga, captions optional hain
+
+Expect one reel, 30 seconds, footage from the client and a question about captions. Only the reel belongs on the checklist. In the separate built-in **Try a Hinglish reel** example the starting runtime is 45 seconds. Use **Add client reply → Try a sample reply** to check a proposed duration change before accepting it.
+
+### 3. Keep approved versions and compare them
+
+> Build a one-page bakery website. Add a cake enquiry form. No online payments. No login. Budget ₹15,000.
+
+1. Generate the brief and save a version called Enquiry.
+2. Add the reply “Reserve the slot immediately. Budget ₹25,000.” Review changes, accept the reservation and leave the new budget unchecked. Save a version called Booking.
+3. Refresh and open **Versions**. Compare Enquiry to Booking. Download the Markdown change log. The enquiry is replaced by a reservation. The unchanged budget is ₹15,000 and the payment and login exclusions remain. The proposed ₹25,000 appears only in reply history.
+4. Reopen Enquiry to check the original decision. Opening an old version creates an editable working copy and leaves the saved version intact.
 
 ## Run from a clean clone
 
-Install Git and Python 3.12. In a terminal run
+Use Git, Python 3.12 and a modern browser. On Windows, use py -3.12 in place of python if necessary. These commands select the final branch. The default branch preserves Round 2.
 
 ```sh
 git clone --branch round-3 --single-branch https://github.com/sprakash2007/BriefReady.git
 cd BriefReady
-python -m venv .venv
+python build_static.py
+python -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
 
-Activate with `.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .venv/bin/activate` on macOS or Linux. If your machine names Python 3.12 differently, use `py -3.12` or `python3.12` for the venv command. Then run
+Open [localhost](http://127.0.0.1:8080/). The static build uses only the Python standard library. Stop with Ctrl+C. If port 8080 is busy, choose another port in both the command and the address. For a single portable HTML file, run `python export_offline.py` and open BriefReady_Round_3.html. In Chromium, rapid reloads of HTML opened as a local file sometimes lost the tab draft. The file warns about this. Download the brief before refreshing. Use the same HTTP address for reliable access to saved versions.
+
+### Optional Streamlit wrapper
 
 ```sh
+python -m venv .venv
+# macOS / Linux
+source .venv/bin/activate
+# Windows PowerShell users can activate with .\.venv\Scripts\Activate.ps1 instead
 python -m pip install -r requirements.txt
-python -m streamlit run streamlit_app.py --server.address=127.0.0.1 --server.port=8501
+python -m streamlit run streamlit_app.py
 ```
 
-Open [the local app](http://127.0.0.1:8501) in a modern browser with JavaScript enabled. Leave the terminal open. Stop with Ctrl+C. If port 8501 is busy, choose a different port and set BRIEFREADY_URL for the test below.
+Open the local URL printed by Streamlit. The pinned wrapper serves the same interface in an iframe. Render publishes the static build from this branch with `python3 build_static.py` and output directory `public`. Deployment is manual. Published revision information is embedded in the accompanying study pages.
 
-### Offline trial copy
+## What works
 
-With just Python 3.12, run `python export_offline.py` from the repository folder. Open the generated `BriefReady_Round_3.html` in a desktop browser. This is the same HTML as the embedded app. The script replaces any previous export of that name. File-based storage behaviour varies by browser and path. Keep a downloaded copy of the brief. The app sends no client data to a server. The optional source link opens GitHub.
-
-For an uncoached trial, use the same revision and delivery method for everyone. Do not send participants the scoring key or instructions in this README. Record the tested revision with `git rev-parse --short HEAD`.
-
-## Three commitments and how to check them
-
-1. **Uncoached usability trial.** Materials are ready. No participant outcomes have been recorded. Arrange five independent students or freelancers. Give each only the [participant task](trial/participant.md) with a fresh browser profile. Keep the [observer key](trial/observer.md) separate. Record time, each missed exclusion and unaided correct export in a private copy of [results.csv](trial/results.csv). Keep personal information out of this public repository.
-2. **Hindi-English and video work.** Select Try a Hinglish reel and Generate brief. Only the reel should be a deliverable. The client provides footage, the cut is 45 seconds, music is excluded and captions are open. Inspect quotes. Add client reply → Try a sample reply → Review changes. Captions start selected and the new duration requires a decision. [Independent bilingual cases](trial/bilingual.md) and [review records](trial/language-results.csv) still need human review.
-3. **Approved versions.** Generate the bakery task below. Save version as Enquiry. Add the reply below, accept the reservation and leave the changed budget unchecked. Save as Reservation. Refresh. Under Versions compare Enquiry to Reservation and download the Markdown change log. The enquiry becomes a reservation, capacity needs clarification and ₹15,000 stays agreed. Reply history includes the rejected proposal for reference. Reopen Enquiry to verify the original form, budget and exclusions are intact.
-
-> Build a one-page bakery website. Add a cake enquiry form. No online payments. No login. Budget ₹15,000.
-
-> Reserve the slot immediately. Budget ₹25,000.
-
-## Feature inventory
-
-- Start with pasted text up to 5,000 characters or five examples. Check confirmed tasks, factual details, exclusions, unclear wording, contradictions and missing decisions against source quotes.
-- Add a highlighted phrase, correct text, reclassify items, resolve conflicts, add or remove questions and record individual answers. Edit a friendly, concise or professional client message before copying it. Nothing is sent automatically.
-- Review a whole reply, inspect replacements and apply selected proposals. See previous messages, last changes and up to 20 undo checkpoints per open editing session.
-- Track deliverables and completion. Copy a brief, questions or checklist. Preview plain text and Markdown, then copy or download the brief. Clipboard denial offers manual selection.
-- Recover the request, draft, accepted replies, edits, active section and checklist on refresh. Explicitly save named copies, reopen, delete, compare any pair and download changes. Reopening replaces the draft after confirmation. Duplicate names are blocked regardless of case.
+* Paste up to 5,000 characters or choose one of five examples. Inspect deliverables, details, exclusions, optional statements, contradictions and missing decisions.
+* Trace a quote, turn highlighted words into a finding, edit descriptions, change labels, resolve alternatives or leave questions open. Check scope groups all conflicts, optional or unclear items and exclusions. Manual entries and recorded answers carry their own labels.
+* Edit the ranked questions, answer them individually, and draft a friendly, concise or professional client message. The user controls what gets sent.
+* Review the scope changes proposed by a reply. Conflicts start unchecked. Choose replacements, keep a message as reference, inspect changes and undo up to 20 recent actions. Consecutive identical replies are recognised.
+* Track completed work, copy the checklist, questions or brief, and download plain text or Markdown. If clipboard access is denied, the app offers manual selection.
+* Recover the draft, active tab, replies and checked tasks on refresh. Save named approvals, reopen, delete, compare any two and export the change log. Duplicate names are blocked even when case or outer spaces differ.
 
 ## How it works
 
-Python serves the self-contained HTML, CSS, SVG and JavaScript in streamlit_app.py through Streamlit 1.69.0's iframe. Input is handled inside the browser. No app code sends the client text to Python or a third party.
+1. **One interface.** The DOCUMENT string in streamlit_app.py contains the HTML, CSS, illustrations and JavaScript. export_offline.py reads this constant through Python's syntax tree without executing Streamlit. build_static.py writes the interface and the three research pages into public/.
+2. **Evidence.** review() splits the original message at clause boundaries, preserving character offsets. Phrase rules recognise work, ownership, exclusions, negation, timing and uncertainty. Matching keys group contradictions. Questions are ranked by what could change the quote. Exact source slices are checked during extraction.
+3. **Decisions.** The editor, scope check, checklist, questions and export use the same draft. Updates.propose matches a reply against the existing scope. Updates.merge applies selected changes and records the original reply separately. A reply may contain rejected proposals. Comparison records additions and removals, including repeated lines, and retains shared details and exclusions.
+4. **Storage.** sessionStorage holds the working draft. localStorage holds named snapshots on that browser and website. Downloads are created locally. No application code sends brief text to a remote model, analytics service or database.
 
-1. review splits clauses and records their original character offsets. Rules assign categories, detect conflicts and rank missing decisions. The editor shares the same items and gaps with the checklist and question list.
-2. Updates.propose matches incoming decisions to existing keys. Conflicts start unchecked. Updates.merge applies the selected changes and keeps the original message. A consecutive identical message is ignored. Undo uses in-memory snapshots.
-3. Session storage holds the working draft. Separate browser local storage entries hold explicit approvals. Version comparison uses changes in displayed scope, questions and checklist status. Raw reply history is separated from approved decisions. Export uses browser-generated files.
+## Reproduce the tests
 
-**Limits.** This is phrase matching. Regional spellings, long clauses with multiple owners, indirect requests and mixed scripts can be misclassified. Check the quoted evidence and correct the scope before pricing. A saved approval is a user-labelled snapshot, not a signature. Copies are readable by anyone sharing the same browser profile and origin. Storage can be blocked, cleared or full. Use Preview & export to download before leaving. There is no cross-device sync. Unapplied dialog input and undo history do not survive refresh. A repeated reply with different whitespace may be treated as new.
-
-## Reproduce verification
-
-Use Run checks in the footer for the 120 built-in cases. For regression tests install Node.js 22 or newer and use a second terminal in the same directory and activated virtual environment. Leave Streamlit running.
+Run these commands in the project root after the static build. The browser tests use Python Playwright and Chromium. The parser suite uses Node.js 22 or newer, with no npm dependencies. The test data is fictional.
 
 ```sh
-node tests/language.js
 python -m pip install playwright==1.62.0
 python -m playwright install chromium
-python tests/journey.py
 python build_static.py
+node tests/language.js
+python tests/acceptance.py --out acceptance.json
+python tests/decisions.py
+python tests/refresh.py
 python tests/trial.py
 ```
 
-The trial test starts a temporary local server and uses synthetic entries in isolated profiles. Run `python export_offline.py` again before the offline test because the build moves the standalone HTML into public/.
+* **acceptance.py** runs 12 workflows at 10 widths from 320 to 1366 px, each in a fresh browser context. It checks real files byte for byte against previews, workflow-specific outcomes, refresh and overflow. A temporary loopback web server matches how the interface is hosted. The JSON includes the build digest, inputs, per-run duration, output digest and failures. Use `--workers 1` on a low-memory machine.
+* **decisions.py** checks exact reply evidence, correction, keyboard focus, undo and invalid versions at four widths. **refresh.py** repeats the invalid-paste, correction and immediate reload sequence 100 times. **trial.py** uses synthetic entries on a temporary local server to verify all study pages and their downloads.
+* **language.js** runs the 120 built-in checks, 30 request cases and a reply regression. **Run checks** in the app footer exposes the built-in set directly.
+* For a longer tour, start Streamlit as above and run `python tests/journey.py` in a second activated shell. For static HTTP use BRIEFREADY_STATIC=1 and BRIEFREADY_URL=http://127.0.0.1:8080/ in that shell. Set CHROMIUM only if using a custom Chromium executable.
 
-The browser test defaults to the local URL above. CHROMIUM may point to an installed Chromium executable. Set BRIEFREADY_SHOTS to an existing directory to capture desktop screenshots. Use a local test instance. Each width gets a clean profile. For the offline run, set BRIEFREADY_STATIC to 1, BRIEFREADY_URL to the file URI printed by the command below and WIDTHS to 1280,390,320 before running the same Python test. Remove BRIEFREADY_STATIC when returning to Streamlit.
+## Limits and outstanding validation
 
-```sh
-python -c "from pathlib import Path; print(Path('BriefReady_Round_3.html').resolve().as_uri())"
-```
+These rules support English and common Hindi-English phrases. Unfamiliar spellings, indirect instructions or long mixed clauses can be misread. Review the original quotes. An approval is a local label. It has no electronic signature. Shared browser profiles can read saved versions. Storage may be cleared, blocked or full. Download before leaving a shared device. There is no cloud sync. Unapplied dialog text and the undo stack do not survive refresh.
 
-**Observed on 27 December 2026 IST.** Node 24 ran all 120 checks and 30 additional request cases plus a reply regression. Playwright ran the Streamlit iframe in Chromium 158 at 1280, 1024, 768, 430, 390 and 320 CSS pixels. All six journeys passed. The offline HTML passed the same journey at 1280, 390 and 320 pixels. The browser repeats the 120 checks. Do not count these as unique new cases. Coverage includes validation, a duplicate name and repeated reply, storage errors, original approval recovery, comparison of nonadjacent versions, two export formats matching preview, and the college fest regression. The fest moves from two tasks and six questions to three tasks and four questions, retaining ₹15,000. Tests caught a negated footage offer and review identified confusing presentation of rejected proposals. Both were corrected. A second review found “bina login” incorrectly excluding a site, input footage length being used as output duration and a shared exclusion dropping one audio element. These cases are covered by the expanded tests. Repeated replies show a clear notice, oversize drafts prompt the user to shorten them and the download action is labelled Preview & export. The public Round 3 link opened without a sign-in prompt. Its 120 built-in checks passed. The Hinglish example retained the 45-second cut and optional captions on refresh. Both export options appeared. The additional tests cover shared optional music and captions, footage supplied by the client or editor, and duration bounds such as “under 30 seconds”. The three trial pages passed separate browser checks at 1280, 390 and 320 pixels. Trial downloads identify the build from RENDER_GIT_COMMIT, the Git checkout or a local marker. Earlier unverified rows keep a separate label. Physical phones, other browser engines and real participants remain unverified.
+Five independent bakery attempts and bilingual review are still awaiting genuine participant records. Automated runs do not measure human performance. Use the [participant task](https://briefready-webnex.onrender.com/trial/) with a fresh profile for each volunteer. Keep the [observer log](https://briefready-webnex.onrender.com/observer/) separate. Measure elapsed time, missed exclusions and correct unaided exports. Ask bilingual readers to record independent interpretations in the [language review](https://briefready-webnex.onrender.com/review/) before checking the app. Download results locally, record the revision and keep participant data private.
 
-## Ownership and next steps
+## Roadmap and authorship
 
-Sai Prakash Behera is the sole WEBNEX entrant and supplied the project direction, scope and Round 2 commitments. This branch continues the Round 2 Streamlit implementation at d0815a1. AI tools provided substantial assistance with code, tests, debugging, documentation, trial materials and the draft report. Automated checks are separate from human evaluation.
+* First, run the two human checks above, group observed misses by cause, add regression cases and retest corrected flows.
+* Next, expand the mixed-language examples from reviewed errors and add a recovery file that restores named snapshots on another device. Verify round-trip fidelity and safe handling of malformed files.
+* Later, explore client approval links only with explicit sharing, expiry and revocation. Keep the browser-only workflow available.
 
-Before submission, complete both human reviews, fix observed errors and repeat these checks on the selected release. After the event, prioritise the most frequent missed exclusion from the trial, expand language cases using consented anonymised examples, then test storage and downloads on physical phones and additional browsers. Measure progress with the same uncoached task and repeatable regression cases.
+Sai Prakash Behera is the sole WEBNEX entrant and supplied the project direction and Round 2 commitments. This branch continues the Round 2 implementation. ChatGPT and Codex substantially assisted with implementation, testing, debugging, deployment and documentation. The product itself uses local rules.

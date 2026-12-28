@@ -112,6 +112,9 @@ input[type=checkbox]{accent-color:var(--blue);width:19px;height:19px;flex:none;m
 .number{padding:7px 0;color:var(--blue);font-weight:bold}
 .answerLabel{margin:0 7px 10px}
 dialog{border:none;padding:25px;width:min(540px,94vw);border-radius:18px;color:var(--ink);box-shadow:0 18px 70px #0d1a4840}
+dialog>.row:first-child{position:sticky;top:-1px;z-index:2;background:white;box-shadow:0 -27px 0 3px white;padding-bottom:6px}
+dialog button,dialog input,dialog textarea,dialog select{scroll-margin-top:84px}
+.scopeCard button{min-height:40px}
 dialog::backdrop{background:#17294f66}
 dialog p{margin:14px 0}
 dialog .primary,dialog .link{display:inline-flex;margin:8px 5px 0 0}
@@ -223,6 +226,23 @@ dialog .preview{height:42vh}
  .examples>.row{flex-wrap:wrap;gap:3px}
  .shelf button{min-height:42px}
 }
+
+.scopeStrip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;padding:14px 18px;border:1px solid #cedafc;border-radius:14px;background:#eff4ff}
+.scopeStrip strong{margin-right:14px}
+#scopeCounts{color:#465974;font-size:.92rem}
+#scopeCheck{color:#2342b8;border-color:#c0ceee;flex:none}
+.scopeGroup{margin:18px 0;border-top:1px solid var(--line);padding-top:14px}
+.scopeGroup h3{font-size:1rem;margin:0 0 8px;line-height:1.4}
+.scopeGroup p{margin:6px 0}
+.scopeCard,.evidenceLine{background:#f5f7fd;padding:12px 14px;border-radius:10px;margin:7px 0;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.4}
+.scopeCard strong{font-size:.96rem}
+.scopeCard button{margin:3px 0 0;padding:5px 0;text-align:left}
+.evidenceLine{border-left:3px solid var(--blue);font-size:.94rem}
+.evidenceLine strong{display:block;color:#2845b2;font-size:.84rem;margin-bottom:5px}
+.located{outline:2px solid #4868d8;outline-offset:3px;border-radius:8px}
+.scopeSteps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:880px){#scopeCounts{display:block;font-size:.85rem}.scopeStrip{padding:12px;gap:6px}.scopeStrip strong{margin-right:0}#scopeCheck{padding:10px;font-size:.88rem}}
+@media(max-width:480px){.scopeStrip{align-items:stretch;flex-direction:column}.scopeStrip strong{font-size:.95rem}.scopeStrip button{margin-top:4px}}
 </style>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHg9IjIiIHk9IjciIHdpZHRoPSIyNyIgaGVpZ2h0PSIzMiIgcng9IjUiIHRyYW5zZm9ybT0icm90YXRlKC05IDE1IDIzKSIgZmlsbD0iIzk4YmFmZiIvPgo8cGF0aCBkPSJNMTIgMkgyN0wzNyAxMlYzNFEzNyAzOCAzMyAzOEgxMlE4IDM4IDggMzRWNlE4IDIgMTIgMiIgZmlsbD0iIzIxNGNlOCIvPgo8cGF0aCBkPSJNMjYgMlYxMFEyNiAxMyAyOSAxM0gzNyIgZmlsbD0iI2I2ZDRmZiIvPgo8cGF0aCBkPSJNMTUgMjJMMjAgMjdMMzAgMTciIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==">
 
@@ -261,6 +281,9 @@ dialog .preview{height:42vh}
 <section id="workspace" hidden>
 <div class="row top"><h1 tabindex="-1" id="resultTitle">Draft brief</h1>
 <div class="actions"><button id="undo" disabled title="Undo the last change"><i data-icon="undo"></i>Undo</button><button id="preview"><i data-icon="eye"></i>Preview &amp; export</button><button class="primary" id="copy"><i data-icon="copy"></i>Copy brief</button></div></div>
+<div class="scopeStrip">
+<div><strong>Before you quote</strong><span id="scopeCounts"></span></div>
+<button id="scopeCheck">Check scope <span aria-hidden="true">→</span></button></div>
 <div class="columns">
 <aside>
 <div class="paper source"><div class="row"><h2>Original request</h2><button id="revise" class="link">Edit request</button></div>
@@ -366,7 +389,7 @@ function review(source) {
     if(!clause||/^(hi|hey|hello|thanks|thank you|regards|please|dear team)\b[ ,!]*$/i.test(clause)) continue;
     const say=(kind,text,key,q,rank)=>add(kind,text,clause,offset,key,q,rank);
     const neg=denied.test(clause)||/\b(?:nahi+n?|nhi|nahin|mat|bina)\b|बिना|नहीं|मत\s/i.test(clause);
-    const unsure=/\b(?:shayad|shaayad|ho sake|agar|baad me[i]?n?|optional|maybe|possibly|if possible|might|later)\b|शायद/i.test(clause)||end[0].includes('?');
+    const unsure=/\b(?:shayad|shaayad|ho sake|agar|baad me[i]?n?|optional|maybe|possibly|if possible|might|later)\b|शायद|वैकल्पिक|हो सके/i.test(clause)||end[0].includes('?');
     // Classify the original clause directly. Never translate or re-index the evidence.
     const supply=/\b(?:footage|(?:raw|video) clips?)\b|फुटेज/i.test(clause);
     const client=/\b(?:hum|ham|main|mai|client|we|i|our team|(?:meri|hamari|humari) (?:taraf|side) se)\b|हम|मैं/i.test(clause);
@@ -374,12 +397,13 @@ function review(source) {
     const offers=/\b(?:provides?|sends?|shares?|supply|supplies|gives?|sources?|(?:meri|hamari|humari|aapki|tumhari) (?:taraf|side) se|milega|milegaa|dega|degi|bhej\w*|den\w*|deng\w*|du[nm]g\w*|doge|dega|degi|de do|de den\w*|hamari taraf)\b|देंगे|दूंगा|भेज/i.test(clause);
     // A source duration is not an output specification. Keep the full original
     // clause for highlighting even when only the target becomes a task.
-    const conversion=clause.match(/\b(?:edit|trim|cut|turn|convert|reduce)\b.*?(\d+(?:\.\d+)?[ -]?(?:hours?|hrs?|minutes?|mins?|seconds?|secs?|s))\b.*?\b(?:into|to|down to)\s+(?:an? )?(\d+(?:\.\d+)?[ -]?(?:minutes?|mins?|seconds?|secs?|s))\b(?:\s+(?:long |short |instagram |youtube )*(video|reel|short|clip))?/i);
+    const conversion=clause.match(/\b(?:edit|trim|cut|turn|convert|reduce)\b.*?(\d+(?:\.\d+)?[ -]?(?:hours?|hrs?|minutes?|mins?|seconds?|secs?|s))\b.*?\b(?:into|to|down to)\s+(?:an? )?(\d+(?:\.\d+)?[ -]?(?:minutes?|mins?|seconds?|secs?|s))\b(?:\s+(?:long |short |instagram |youtube )*(video|reel|short|clip))?/i)
+      ||clause.match(/\b(\d+(?:\.\d+)?[ -]?(?:hours?|hrs?|minutes?|mins?|seconds?|secs?|s))\s+(?:ka |ki |ke )?(?:raw )?(?:footage|video|clips?)\s+(?:ko|se)\s+(\d+(?:\.\d+)?[ -]?(?:minutes?|mins?|seconds?|secs?|s))\s+(?:ka |ki |ke )?(reel|video|short|clip)\b/i);
     if(conversion && !neg){
       say('fact','Source length · '+conversion[1],'sourceLength');
       say(unsure?'unclear':'fact','Final runtime · '+conversion[2],'runtime',unsure?'What final duration should I use?':'',1);
       const target=(conversion[3]||'video').toLowerCase();
-      say(unsure?'unclear':'task','Edit the '+target,target,unsure?'Should I edit the '+target+'?':'',1);
+      if(!items.some(i=>i.kind==='task'&&i.key===target))say(unsure?'unclear':'task','Edit the '+target,target,unsure?'Should I edit the '+target+'?':'',1);
       continue;
     }
     const time=clause.match(/\b\d+(?:\.\d+)?(?:\s*(?:-|–|—|to)\s*\d+(?:\.\d+)?)?[ -]?(?:seconds?|secs?|s|minutes?|mins?|min)\b|\d+\s*(?:सेकंड|मिनट)/i);
@@ -397,6 +421,17 @@ function review(source) {
       if(neg||/cannot/i.test(clause)||unsure||client===editor||!offers)say('unclear',clause,'footage','Who will supply the source footage?',1);
       else say('fact',client?'Client supplies the footage':'Editor sources the footage','footage');
       if(!/\bvideo(?! clips?)|reel|final cut/i.test(clause))continue;
+    }
+    if(/रील/.test(clause)&&!supply){
+      if(time&&!neg)say(unsure?'unclear':'fact','Final runtime · '+time[0],'runtime',unsure?'What final duration should I use?':'',1);
+      say(unsure?'unclear':neg?'out':'task',neg?'Reel':'Edit the reel','reel',unsure?'Should I edit the reel?':'',1);
+      continue;
+    }
+    const earlierVideo=items.some(i=>i.kind==='task'&&/reel|video|short|clip/i.test(i.text));
+    if(earlierVideo&&time&&!neg&&!supply&&!/deadline|deliver|within|source|raw|caption|music/i.test(clause)&&
+       (/^(?:final (?:video|reel)|final cut)\s+(?:should be |of )?\d/i.test(clause)||/^\d[\d.]*\s*(?:s|secs?|seconds?|min(?:ute)?s?)\s+(?:ka|ki|ke)\s+(?:bana\w*|rakh\w*|ho\w*|chahiye)/i.test(clause))){
+      say(unsure?'unclear':'fact','Final runtime · '+time[0],'runtime',unsure?'What final duration should I use?':'',1);
+      continue;
     }
     const bound=time && clause.slice(0,time.index).match(/\b(?:under|below|less than|no more than|up to|at most|at least|over|around|about)\s*$/i);
     if(bound && !supply && !/deadline|delivery|within|by tomorrow/i.test(clause) &&
@@ -668,7 +703,15 @@ const Updates=(()=>{
    return [...d.items.filter(i=>i.text.trim()).map(i=>names[i.kind]+' · '+(i.done?'✓ ':'')+i.text),...open(d).map(i=>'Question · '+i.q)];
  }
  function compare(before,after){
-   return {minus:before.filter(t=>!after.includes(t)),plus:after.filter(t=>!before.includes(t))};
+   function difference(left,right){
+     const counts=new Map();
+     for(const t of right)counts.set(t,(counts.get(t)||0)+1);
+     return left.filter(t=>{
+       if(!counts.get(t))return true;
+       counts.set(t,counts.get(t)-1);return false;
+     });
+   }
+   return {minus:difference(before,after),plus:difference(after,before)};
  }
  function follow(d){
    const has=k=>d.items.some(i=>unify(i.key)===k&&i.kind!=='unclear');
@@ -732,7 +775,8 @@ const Updates=(()=>{
    if(d.messages?.at(-1)===s)return proposed;
    for(const c of candidates(s)){
      const {text,kind,key,quote,q}=c,k=unify(key);
-     const row={text,kind,key,quote,q,rank:c.rank??3};
+     const start=Number.isInteger(c.start)?c.start:s.indexOf(quote);
+     const row={text,kind,key,quote,start,q,rank:c.rank??3};
      const same=i=>((unify(i.key)===k)||((k==='auth'&&kind==='out'&&i.key?.startsWith('auth-'))||(k?.startsWith('auth-')&&i.key==='auth'&&i.kind==='out'))||((k==='confirmation'&&i.key==='book'&&i.kind==='task')||(k==='book'&&kind==='task'&&i.key==='confirmation')))&&!['owner','other','constraint','context','note','size','look','perf','style','flow','creative'].includes(k)&&!/^custom|^check/.test(k);
      const existing=d.items.filter(same);
      if(k==='book' && kind==='task' && /Reserve an available time slot immediately/i.test(text)){
@@ -959,7 +1003,7 @@ $('close').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()};
 $('help').onclick=()=>dialog('How it works',
  el('p','','Paste one short English or Hinglish request or choose an example. Generate a brief to review the original wording alongside the proposed scope.'),
- el('p','','Edit any line directly. Use the quote icon to check the evidence and the dropdown to change a label. Undo restores up to 20 recent changes. Only confirmed deliverables appear on the checklist.'),
+ el('p','','Edit any line directly. Use the quote icon to check the evidence and the dropdown to change a label. Undo restores up to 20 recent changes. Only confirmed deliverables appear on the checklist. Check scope brings conflicts, optional requests and exclusions together before you quote.'),
  el('p','','In Questions, choose a tone and edit a message. Use Add client reply to review proposed changes. Conflicting changes require a choice. Use Preview & export for text or Markdown downloads. Nothing is sent to the client.'),
  el('p','meta','BriefReady uses local rules and can miss context. Check important details before sharing. Drafts recover on refresh when tab storage is available. Use Versions to reopen or compare approvals.'),
  button('Got it',()=>modal.close(),'primary'));
@@ -1021,7 +1065,77 @@ $('selection').onclick=()=>{
 };
 const types={task:'Deliverable',fact:'Detail',out:'Excluded',unclear:'Unclear'};
 const tasks=()=>state.items.filter(i=>i.kind==='task');
+// Link each scope decision to its current control, even if two quotes match.
+const decisionNodes=new WeakMap();
+function scopeGroups(){
+  const conflicts=new Map(),pending=[],excluded=[];
+  for(const item of state.items){
+    if(item.choice){
+      if(!conflicts.has(item.key))conflicts.set(item.key,[]);
+      conflicts.get(item.key).push(item);
+    }else if(item.kind==='unclear')pending.push(item);
+    else if(item.kind==='out')excluded.push(item);
+  }
+  return {conflicts,pending,excluded};
+}
+function evidence(item){
+  if(item.answer)return ['Recorded answer',item.answer];
+  const reply=item.replyIndex!=null;
+  const text=reply?state.messages?.[item.replyIndex]:state.source;
+  if(item.quote&&text?.slice(item.start,item.start+item.quote.length)===item.quote)
+    return [reply?'Client reply':'Original request',item.quote];
+  if(reply&&text)return ['Client reply',item.quote&&text.includes(item.quote)?item.quote:text];
+  return ['Manual entry','No linked client wording.'];
+}
+function locateDecision(item){
+  modal.close();
+  render('review');
+  source(item.replyIndex==null?item:null);
+  const node=decisionNodes.get(item);
+  if(!node)return;
+  const [label,words]=evidence(item),context=el('div','evidenceLine');
+  context.append(el('strong','',label),words);
+  node.before(context);
+  node.classList.add('located');
+  const control=item.choice?node:node.querySelector('select')||node.querySelector('textarea');
+  control?.focus({preventScroll:true});
+  context.scrollIntoView({block:'center'});
+}
+function finalScope(){
+  const {conflicts,pending,excluded}=scopeGroups();
+  const root=el('div');
+  root.append(el('p','meta','Open a decision to check the exact wording or change its label.'));
+  function section(title,count,empty){
+    const box=el('section','scopeGroup');
+    box.append(el('h3','',title+' · '+count));
+    if(!count)box.append(el('p','meta',empty));
+    root.append(box);return box;
+  }
+  function card(box,item){
+    const row=el('div','scopeCard'),[label,words]=evidence(item);
+    row.append(el('strong','',item.choice?types[item.choice.kind]+' · '+item.choice.text:item.text.trim()||'Empty line'),
+      el('p','meta',label+' · '+words),button(item.choice?'Review conflict →':'Review decision →',()=>locateDecision(item),'link small'));
+    box.append(row);
+  }
+  const group=section('Unresolved conflicts',conflicts.size,'No conflicting instructions detected.');
+  for(const list of conflicts.values()){
+    group.append(el('p','',list.find(i=>i.q)?.q||'Which instruction should apply?'));
+    list.forEach(i=>card(group,i));
+  }
+  const maybe=section('Optional or unclear',pending.length,'No optional or unclear wording flagged.');
+  pending.forEach(i=>card(maybe,i));
+  const out=section('Exclusions',excluded.length,'No exclusions recorded. Check the client’s wording before quoting.');
+  excluded.forEach(i=>card(out,i));
+  const steps=el('div','scopeSteps');
+  steps.append(button('Client questions ('+questions().filter(i=>i.q.trim()).length+')',()=>{
+    modal.close();render('questions');$('tabs').scrollIntoView({block:'start'});
+  },'link'),button('Preview & export',()=>$('preview').click(),'primary'));
+  root.append(steps);dialog('Final scope check',root);
+}
+$('scopeCheck').onclick=finalScope;
 function updateTotals(){
+  const {conflicts,pending,excluded}=scopeGroups();
+  $('scopeCounts').textContent=conflicts.size+' conflict'+(conflicts.size===1?'':'s')+' · '+pending.length+' to clarify · '+excluded.length+' excluded';
   $('nTasks').textContent=tasks().filter(i=>i.text.trim()).length;
   $('nQuestions').textContent=questions().filter(i=>i.q.trim()).length;
 }
@@ -1066,7 +1180,9 @@ function changeKind(item,next){
   }
   if(previous==='unclear'&&next!=='unclear'){
     const m=item.text.match(/^Confirm whether to include (.+)\.$/);
-    if(m)item.text=(next==='task'?'Include ':'')+m[1];
+    if(m)item.text=next==='task'?'Include '+m[1]:firstUpper(m[1]);
+  }else if(previous==='task'&&next==='out'){
+    item.text=firstUpper(item.text.replace(/^(?:Add|Include)\s+/i,''));
   }
   syncGaps();render(view,item,false);
 }
@@ -1082,6 +1198,7 @@ function remove(item){
 }
 function makeRow(item,mode,index){
   const line=el('div','finding'),isQ=mode==='questions',isTask=mode==='tasks';
+  if(!item.choice)decisionNodes.set(item,line);
   if(isTask){
     const box=el('input');box.type='checkbox';box.checked=!!item.done;box.setAttribute('aria-label','Complete deliverable '+index);
     box.onchange=()=>{checkpoint();item.done=box.checked;item.edited=true;dirty=true;line.classList.toggle('done',item.done);updateProgress()};
@@ -1112,7 +1229,7 @@ function reply(item){
     button('Save answer',()=>{
       const answer=a.value.trim();if(!answer){a.focus();return}
       checkpoint();if(state.gaps.includes(item))state.gaps.splice(state.gaps.indexOf(item),1);
-      else state.items=state.items.filter(i=>i!==item&&!(i.kind==='unclear'&&i.key&&i.key===item.key&&i.text.startsWith('Conflicting instructions')));
+      else state.items=state.items.filter(i=>i!==item&&!(item.choice&&i.choice&&i.key===item.key));
       if(item.key==='slot'&&/\b(book|reserve|booked|reservations?)\b/i.test(answer)&&!/\b(don['’]t|no|not|never|without)\b/i.test(answer)&&sel.value!=='out'){
         state.gaps.unshift({key:'slotLimit',text:'Booking capacity',q:'How many orders fit in each slot, and what should happen when it is full?',rank:1});
       }
@@ -1254,7 +1371,7 @@ function showConflicts(panel){
       const b=button(types[i.choice.kind]+' · '+i.choice.text,()=>{
         checkpoint();Updates.resolve(state,k,i);dirty=true;syncGaps();source();render('review');toast('Decision recorded. Undo is available.');
       },'option');
-      box.append(b);
+      decisionNodes.set(i,b);box.append(b);
     }
     panel.append(box);
   }
@@ -1353,7 +1470,10 @@ function validDraft(d){
   const string=x=>typeof x==='string';
   return d && string(d.source)&&d.source.trim()&&d.source.length<=5000 &&
     Array.isArray(d.items)&&Array.isArray(d.gaps)&&
-    d.items.every(i=>i&&['fact','task','out','unclear'].includes(i.kind)&&string(i.text)&&(!i.q||string(i.q)))&&
+    d.items.every(i=>i&&['fact','task','out','unclear'].includes(i.kind)&&string(i.text)&&(i.q==null||string(i.q))&&
+      (i.quote==null||string(i.quote))&&(i.key==null||string(i.key))&&(i.answer==null||string(i.answer))&&
+      (i.replyIndex==null||Number.isInteger(i.replyIndex)&&string(d.messages?.[i.replyIndex]))&&
+      (!i.choice||i.kind==='unclear'&&string(i.key)&&['fact','task','out','unclear'].includes(i.choice.kind)&&string(i.choice.text)))&&
     d.gaps.every(i=>i&&string(i.text)&&(!i.q||string(i.q)))&&
     (!d.messages||Array.isArray(d.messages)&&d.messages.every(string))&&
     (!d.diff||[d.diff.plus,d.diff.minus].every(x=>Array.isArray(x)&&x.every(string)));
@@ -1364,7 +1484,7 @@ function loadVersions(){
   for(const key of Object.keys(localStorage).filter(k=>k.startsWith(prefix))){
     try{
       const r=JSON.parse(localStorage.getItem(key));
-      if(!validDraft(r.draft)||typeof r.name!=='string'||!Number.isFinite(r.time))throw Error();
+      if(!validDraft(r.draft)||typeof r.name!=='string'||!Number.isFinite(r.time)||!Number.isFinite(new Date(r.time).getTime()))throw Error();
       Updates.markdown(r.draft);
       rows.push({...r,key});
     }catch{skipped++}
@@ -1399,7 +1519,9 @@ function remember(){
     }
     if(!state&&!entry)sessionStorage.removeItem(draftKey);
     else sessionStorage.setItem(draftKey,JSON.stringify({draft:state,view,entry}));
-    $('recovery').textContent=state||entry?'Draft saved in this tab':'Drafts recover on refresh in this tab';
+    $('recovery').textContent=location.protocol==='file:'
+      ?'Local file · Storage may reset. Download your brief before refreshing.'
+      :state||entry?'Draft saved in this tab':'Drafts recover on refresh in this tab';
   }catch{
     try{sessionStorage.removeItem(draftKey)}catch{}
     $('recovery').textContent='Recovery unavailable. Download before refreshing.';
@@ -1435,19 +1557,20 @@ function compareVersions(a,b){
       ...d.items.filter(i=>i.answer).map(i=>'Answer · '+i.question+' → '+i.answer)];
   }
   const diff=Updates.compare(lines(a.draft),lines(b.draft));
-  const kept=Updates.snapshot(a.draft).filter(t=>t.startsWith('Detail · ')&&Updates.snapshot(b.draft).includes(t));
+  const current=new Set(Updates.snapshot(b.draft));
+  const kept=Updates.snapshot(a.draft).filter(t=>/^(Detail|Excluded) · /.test(t)&&current.has(t));
   const history=Updates.compare(a.draft.messages||[],b.draft.messages||[]);
   const stamp=r=>r.name+' · '+new Date(r.time).toISOString();
   const block=rows=>rows.length?rows.map(x=>'    '+x.replace(/\r?\n/g,'\n    ')).join('\n'):'No changes.';
   const md=['# BriefReady change log','## From',block([stamp(a)]),'## To',block([stamp(b)]),
     '## Removed',block(diff.minus),'## Added',block(diff.plus),
-    '## Unchanged details',block(kept),'## Reply history (reference only)',
+    '## Unchanged details and exclusions',block(kept),'## Reply history (reference only)',
     'Messages may include rejected proposals. Only the scope above records decisions.',
     '### Earlier version only',block(history.minus),'### Later version only',block(history.plus)].join('\n\n')+'\n';
   const evidence=el('details');
   evidence.append(el('summary','', 'Reply history · reference only'),el('p','meta','Messages may include rejected proposals.'),changesView(history));
   dialog('Compare versions',el('p','meta',a.name+' → '+b.name),changesView(diff),
-    el('p','meta',kept.length?'Unchanged · '+kept.map(x=>x.slice(9)).join(' · '):''),evidence,
+    el('p','meta',kept.length?'Unchanged · '+kept.map(x=>x.replace(/^Detail · /,'')).join(' · '):''),evidence,
     button('Download change log (.md)',()=>downloadText(md,'BriefReady-changes.md'),'primary'),
     button('Back to versions',versions,'link'));
 }
