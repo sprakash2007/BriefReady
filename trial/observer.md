@@ -1,6 +1,12 @@
 # Observer guide and scoring key
 
-Human evidence is pending. Use the Round 3 build at the same revision for five consenting students or freelancers. One participant at a time, give each a fresh browser profile with an empty draft, the app open, and only participant.md. Avoid showing examples, this key or earlier results. Record the commit and viewport. Do not record names, private messages, accounts or video.
+**Completed on 29 December 2026.** The [Round 3 results](../TEST_REPORT.md#completed-human-trials) cover five correct unaided bakery exports, a median of 76.5 seconds and zero missed exclusions in ten checks. Both Hindi–English readers agreed with the classifications and rated the quotes accurate in all ten comparisons.
+
+## Running a new trial
+
+The CSV files and the browser forms are blank templates for a new session. The browser displays only the records saved in that profile. Keep completed logs private.
+
+Use the same build for all five consenting students or freelancers. One participant at a time, give each a fresh browser profile with an empty draft, the app open, and only participant.md. Avoid showing examples, this key or earlier results. Record the commit and viewport. Do not record names, private messages, accounts or video.
 
 Ask permission for anonymous timing and notes before starting. Start a stopwatch when the prompt becomes visible. Do not point, explain terms or suggest where to click. Stop when the participant presents a downloaded file or stops trying. Record elapsed seconds even on abandonment. If you intervene, record help and score unaided success as no. In-app help is allowed.
 

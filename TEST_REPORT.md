@@ -9,6 +9,28 @@ The standalone HTML and the app rebuilt from source have this SHA-256 digest.
 408bfbc1810f2a42b83af03258c8164774e0d7fcf992af47f9377ca80a0ef64e
 ```
 
+## Completed human trials
+
+WEBNEX recorded both studies on 29 December 2026 using [build 8126fa5](https://github.com/sprakash2007/BriefReady/commit/8126fa5be37ea3de73b809ea1a747587bb2da677). The figures below come from the team’s observer log. The automated totals above exclude these sessions.
+
+### Bakery brief
+
+Five participants independently turned the same bakery request into a downloadable brief. The observer checked the exported TXT files against the [scoring key](trial/observer.md). All five included the one-page bakery website, cake enquiry form and ₹15,000 budget. Each file excluded both online payments and login.
+
+| Measure | Recorded result |
+| --- | --- |
+| Correct TXT exports without help | 5 of 5 |
+| Median completion time | 76.5 seconds |
+| Shortest and longest times | 51.6 and 109 seconds |
+| Missed exclusions | 0 of 10 checks |
+| Early stops | 0 of 5 |
+
+### Hindi–English review
+
+Two readers independently interpreted [five messages](trial/bilingual.md) each before comparing their readings with the app. They rated the source quotes accurate in 10 of 10 comparisons and agreed with the classification in 10 of 10. In case E, accepting captions and a 45-second cut kept the client responsible for footage and left music excluded.
+
+These results describe one task and five language examples. They do not estimate performance on unfamiliar wording or other tasks. Individual notes and completed logs remain private.
+
 ## Main scenarios
 
 | Area | Cases | Runs passed |
@@ -44,4 +66,4 @@ Widths were 320, 360, 375, 390, 430, 600, 768, 900, 1024 and 1366 CSS pixels. Th
 
 ## Boundaries
 
-These are local tests of the exact static release build, using Chromium 158.0.8127.0, Playwright 1.62.0, Python 3.12.16 and Node.js 24.24.0. The local suite covers the static build in Chromium. The optional Streamlit wrapper, other browser engines, physical phones and independent human trials require separate testing. Unknown wording can still be misclassified. Local file storage varies across browsers. Check the original wording and download important briefs before leaving the page.
+The 160 automated workflows in this report ran locally on the static release using Chromium 158.0.8127.0, Playwright 1.62.0, Python 3.12.16 and Node.js 24.24.0. The viewport widths simulate screen layouts. The human trials are reported separately above. Unknown wording can still be misclassified. Local file storage varies across browsers. Check the original wording and download important briefs before leaving the page.

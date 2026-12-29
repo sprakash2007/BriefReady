@@ -76,7 +76,13 @@ python -m streamlit run streamlit_app.py
 
 The tested release target is the static HTML. For the optional wrapper, start Streamlit first and run `python tests/journey.py` in a second activated shell with Playwright installed.
 
-## Run a timed usability trial
+## Completed human trials
+
+On 29 December 2026, all five participants exported a correct bakery brief without help on build `8126fa5`. Median time was **76.5 seconds**. All five files kept the ₹15,000 budget and excluded login and online payments. Two Hindi–English readers also reviewed five messages each. They rated the quotes accurate and agreed with the classifications in all **10 comparisons**.
+
+See the [human trial results](TEST_REPORT.md#completed-human-trials) for the scoring criteria, times and limits of this small study.
+
+## Run a new timed usability trial
 
 Open **Usability trials** in the footer. Choose Bakery website or Hinglish reel. With the participant’s permission, start the trial and ask them to produce a brief independently. The app protects the current draft while the sample is open.
 
@@ -84,7 +90,7 @@ After they download their brief or decide to stop, choose **Finish trial**. Insp
 
 The dashboard stores the task, elapsed seconds, last requested file type, possible missed exclusions and observer outcome. It excludes names and message text. Use **Download log** to retain a Markdown copy. **Clear log** requires confirmation.
 
-Independent participant evidence is still pending. For the formal five-person bakery check, follow [the observer guide](trial/observer.md) with separate fresh browser profiles. Local pages include [the participant task](http://127.0.0.1:8080/trial/), [the observer log](http://127.0.0.1:8080/observer/) and [the bilingual review](http://127.0.0.1:8080/review/). Their records are separate from the in-app practice dashboard. Automated test data is confined to disposable test profiles.
+To repeat the five-person bakery check, follow [the observer guide](trial/observer.md) with separate fresh browser profiles. Local pages include [the participant task](http://127.0.0.1:8080/trial/), [the observer log](http://127.0.0.1:8080/observer/) and [the bilingual review](http://127.0.0.1:8080/review/). Their records are separate from the in-app practice dashboard. Automated test data is confined to disposable test profiles.
 
 ## Reproduce the tests
 
@@ -109,8 +115,8 @@ For the longer static browser tour, use `BRIEFREADY_STATIC=1 python tests/journe
 
 Unfamiliar wording, complex negations and long mixed clauses can still be misread. Verify the highlighted quote before sending a price. The undo stack and unapplied dialog edits are temporary. Local file recovery depends on browser settings. Download a copy before closing or refreshing, particularly when storage is blocked, full or temporary. There is no cross-device sync.
 
-1. Run the independent studies, record missed exclusions and unaided export outcomes, and turn recurring misunderstandings into regression cases.
-2. Extend the language rules with independently reviewed messages, preserving original evidence spans.
+1. Repeat the trial with a booking request and a proposed price change. Compare unaided exports, missed exclusions and completion times with the bakery results.
+2. Test new Hindi–English replies about footage ownership and optional work. Turn disputed phrases into regression cases and preserve the original quotes.
 3. Add an opt-in portable backup for saved versions. Verify round-trip fidelity and malformed data handling before considering any shared approval links.
 
 Sai Prakash Behera is the sole WEBNEX entrant and supplied the project direction and Round 2 commitments. ChatGPT and Codex assisted with implementation, testing, debugging and documentation. The product uses deterministic local rules.
